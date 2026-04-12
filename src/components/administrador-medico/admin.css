@@ -1,0 +1,288 @@
+body {
+  background-color: rgb(76, 164, 241);
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #1e293b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo */
+.sidebar-logo {
+  margin-bottom: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Navegación */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Links */
+.sidebar-link {
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #334155;
+  color: white;
+}
+
+/* Activo */
+.sidebar-link.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* Logout */
+.logout {
+  margin-top: auto;
+  background-color: #dc2626;
+  color: white;
+}
+
+.logout:hover {
+  background-color: #b91c1c;
+}
+
+/* Contenido */
+.admin-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.admin-body {
+  width: 90%;
+  display: flex;
+}
+
+.mainCentralContenido {
+  margin: auto;
+  width: 100%;
+  background-color: rgba(216, 216, 216, 0.142);
+  margin-left: 65px;
+}
+
+.divPrincipalPanelInicial {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.tableUser {
+  margin-top: 20px;
+  width: 80%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin: auto;
+  margin-top: 25px;
+}
+
+.tableUser thead {
+  background-color: #2c3e50;
+  color: white;
+}
+
+.tableUser th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Celdas */
+.tableUser td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Filas alternadas */
+.tableUser tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover */
+.tableUser tbody tr:hover {
+  background-color: #e6f2ff;
+  cursor: pointer;
+}
+
+/* Footer */
+.tableUser tfoot {
+  background-color: #f1f1f1;
+  font-weight: bold;
+}
+
+.tableUser tfoot td {
+  padding: 10px;
+}
+
+.dialogEdicion {
+  width: 50%;
+  min-height: 400px;
+  padding: 12px;
+  background-color: #1e293b;
+  border: none;
+  border-radius: 9px;
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; */
+}
+
+.dialogEdicion form {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dialogRegistro {
+  position: fixed; /* Se mantiene fijo en la pantalla */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* El truco mágico para el centro exacto */
+  width: 35%;
+  min-height: 400px;
+  padding: 12px;
+  background-color: #0a648ff4;
+  border: none;
+  border-radius: 9px;
+  color: white;
+
+  max-height: 85vh; /* Limita la altura al 85% de la ventana del navegador */
+  overflow-y: auto; /* Crea una barra de desplazamiento si el contenido crece */
+  box-sizing: border-box;
+
+  /* position: relative; */
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; */
+}
+
+.divDialogRegistro {
+  width: 95%;
+  margin: auto;
+  position: relative;
+}
+
+.dialogRegistro form {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dialogRegistro input {
+  width: 70%;
+  height: 35px;
+  background-color: transparent;
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 2px solid white;
+  color: rgb(255, 255, 255);
+}
+
+input::placeholder {
+  color: #ffffff;
+  font-style: italic;
+  font-size: 16px;
+  opacity: 1;
+}
+
+.btn_close {
+  position: absolute;
+  top: -12px;
+  right: -23px;
+  width: 40px;
+  height: 40px;
+  background-color: #b91c1c;
+  color: whitesmoke;
+  border: none;
+  border-radius: 9px;
+}
+
+.CuadroInternoDialogEdit {
+  width: 90%;
+  margin: auto;
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; */
+}
+
+/* -------------------------------------------------------Tabla con Foto ------------------------------------------------ */
+
+.tableUserEspecialidad {
+  margin-top: 20px;
+  width: 80%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  margin: auto;
+  margin-top: 25px;
+}
+
+.tableUserEspecialidad thead {
+  background-color: #2c3e50;
+  color: white;
+}
+
+.tableUserEspecialidad th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 2px solid #ddd;
+}
+
+/* Celdas */
+.tableUserEspecialidad td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+/* Filas alternadas */
+.tableUserEspecialidad tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Hover */
+.tableUserEspecialidad tbody tr:hover {
+  background-color: #e6f2ff;
+  cursor: pointer;
+}
+
+/* Footer */
+.tableUserEspecialidad tfoot {
+  background-color: #f1f1f1;
+  font-weight: bold;
+}
+
+.tableUserEspecialidad tfoot td {
+  padding: 10px;
+}

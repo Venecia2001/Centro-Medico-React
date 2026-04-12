@@ -1,0 +1,363 @@
+import React, { useState } from "react";
+import { useEspecialidades } from "./hookUse/useEspecialidades";
+import { useForm } from "react-hook-form";
+
+function EspecialidadesMedicas() {
+  const { especialidades } = useEspecialidades();
+  const [openDialogEsp, setOpenDialogEsp] = useState(false);
+  const [openDialogEspEdit, setOpenDialogEspEdit] = useState(false);
+  const [fotoPrevia, setFotoPrevia] = useState(null);
+
+  console.log("esto es lo que viene de Esp", especialidades);
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors },
+  } = useForm();
+
+  const {
+    register: registerEsp,
+    handleSubmit: handleSubmitEsp,
+    reset: resetEsp,
+    watch: watchEsp,
+    formState: { errors: errorsEsp },
+  } = useForm();
+
+  const openDialog = () => {
+    setOpenDialogEsp(true);
+  };
+
+  const cerrarDialog = () => {
+    setOpenDialogEsp(false);
+  };
+
+  const cerrarDialogEdit = () => {
+    setOpenDialogEspEdit(false);
+  };
+
+  const handleEditEsp = (esp) => {
+    resetEsp({
+      id_especialidad: esp.id_especialidad,
+      nombre: esp.nombre,
+      descripcionEsp: esp.descripcion,
+      costoEsp: esp.costo,
+    });
+    setFotoPrevia(esp.foto_relac);
+    setOpenDialogEspEdit(true);
+  };
+
+  // const enviarRegistro = async (data) => {
+  //   const peticionRegistro = await fetch(
+  //     "http://localhost/pruebaServidor/crearEsp.php",
+  //     {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify(data),
+  //     },
+  //   );
+
+  //   const respuesta = await peticionRegistro.json();
+  //   if (respuesta.success) {
+  //     window.location.reload();
+  //   }
+  // };
+
+  const enviarRegistroWithPhoto = async (data) => {
+    // 1. Creamos el objeto FormData
+    const formData = new FormData();
+
+    // 2. Agregamos los campos de texto del formulario
+    // (Asumiendo que 'data' trae: nombre, descripcion, etc.)
+    formData.append("nombre", data.nombre);
+    formData.append("descripcion", data.descripcionEsp);
+    formData.append("costo", data.costoEsp);
+
+    // 3. Agregamos la foto
+    // Nota: data.foto[0] es porque los inputs tipo file devuelven una lista
+    if (data.fotoEsp && data.fotoEsp[0]) {
+      formData.append("fotoEsp", data.fotoEsp[0]);
+    }
+
+    try {
+      const peticionRegistro = await fetch(
+        "http://localhost/pruebaServidor/crearEsp.php",
+        {
+          method: "POST",
+          // IMPORTANTE: Al usar FormData, NO debes poner el Header "Content-Type".
+          // El navegador lo pondrá automáticamente con el "boundary" necesario.
+          body: formData,
+        },
+      );
+
+      const respuesta = await peticionRegistro.json();
+
+      if (respuesta.success) {
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error("Error al enviar:", error);
+    }
+  };
+
+  const enviarEdicion = async (data) => {
+    const formData = new FormData();
+
+    // 2. Agregamos los campos de texto del formulario
+    // (Asumiendo que 'data' trae: nombre, descripcion, etc.)
+    formData.append("id_especialidad", data.id_especialidad);
+    formData.append("nombre", data.nombre);
+    formData.append("descripcion", data.descripcionEsp);
+    formData.append("costo", data.costoEsp);
+
+    // 3. Agregamos la foto
+    // Nota: data.foto[0] es porque los inputs tipo file devuelven una lista
+    if (data.fotoEsp && data.fotoEsp[0]) {
+      formData.append("fotoEsp", data.fotoEsp[0]);
+    }
+
+    try {
+      const peticionRegistro = await fetch(
+        "http://localhost/pruebaServidor/editEspecialidades.php",
+        {
+          method: "POST",
+          // IMPORTANTE: Al usar FormData, NO debes poner el Header "Content-Type".
+          // El navegador lo pondrá automáticamente con el "boundary" necesario.
+          body: formData,
+        },
+      );
+
+      const respuesta = await peticionRegistro.json();
+
+      if (respuesta.success) {
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error("Error al enviar:", error);
+    }
+  };
+
+  const handleDelete = async (id_esp) => {
+    console.log(id_esp);
+    const confirmar = confirm("¿Estás seguro de eliminar este registro?");
+
+    if (!confirmar) {
+      return; // cancela la operación
+    }
+
+    try {
+      const response = await fetch(
+        "http://localhost/pruebaServidor/deleteEspecialidad.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ idEsp: id_esp }), // ✅ enviar como objeto
+        },
+      );
+
+      const result = await response.json();
+      if (result.success) {
+        window.location.reload();
+      }
+    } catch (error) {
+      console.error("Error al enviar datos:", error);
+    }
+  };
+
+  return (
+    <div>
+      <h2>Especialidades</h2>
+      <table className="tableUserEspecialidad">
+        <thead>
+          <th>N_Especialidad</th>
+          <th>nombre</th>
+          <th>Foto relacionada</th>
+          <th>costo</th>
+          <th>Editar</th>
+          <th>Eliminar</th>
+        </thead>
+        <tbody>
+          {especialidades.map((esp) => (
+            <tr key={esp.id_especialidad}>
+              <td>{esp.id_especialidad}</td>
+              <td>{esp.nombre}</td>
+              <td>
+                <img
+                  src={`http://localhost/pruebaServidor/${esp.foto_relac}`}
+                  alt="foto"
+                  style={{
+                    width: "120px",
+                    height: "120px",
+                    borderRadius: "5%",
+                  }}
+                />
+              </td>
+              <td>$ {esp.costo}</td>
+              <td>
+                <button onClick={() => handleEditEsp(esp)}>Editar</button>
+              </td>
+              <td>
+                <button onClick={() => handleDelete(esp.id_especialidad)}>
+                  Eliminar
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button onClick={openDialog}>Agregar Usuario</button>
+
+      <dialog className="dialogRegistro" open={openDialogEsp}>
+        <h2>Registro De Especialidades</h2>
+        <form action="" onSubmit={handleSubmit(enviarRegistroWithPhoto)}>
+          <input
+            placeholder="Nombre"
+            type="text"
+            {...register("nombre", {
+              required: "El nombre es obligatorio",
+              minLength: {
+                value: 3,
+                message: "Debe tener al menos 3 caracteres",
+              },
+            })}
+          />
+          {errors.nombre && <p>{errors.nombre.message}</p>}
+
+          <input
+            placeholder="Descripcion"
+            type="text"
+            {...register("descripcionEsp", {
+              required: "La descripcion es obligatoria",
+              minLength: {
+                value: 3,
+                message: "Debe tener al menos 3 caracteres",
+              },
+            })}
+          />
+
+          {errors.descripcionEsp && <p>{errors.descripcionEsp.message}</p>}
+
+          <label htmlFor="">Cargar Fotografia</label>
+          <input
+            type="file"
+            accept="image/*"
+            {...register("fotoEsp", {
+              required: "Selecciona una imagen primero",
+              validate: {
+                size: (files) => files[0]?.size < 2000000 || "Máximo 2MB",
+                type: (files) =>
+                  ["image/jpeg", "image/png"].includes(files[0]?.type) ||
+                  "Solo JPG o PNG",
+              },
+            })}
+          />
+
+          <input
+            placeholder="costo"
+            type="number"
+            {...register("costoEsp", {
+              required: "Debe registrar un numero de costo",
+            })}
+          />
+
+          {errors.costoEsp && <p>{errors.costoEsp.message}</p>}
+
+          <button className="enviar" type="submit">
+            Registrar
+          </button>
+        </form>
+        <button type="button" onClick={cerrarDialog}>
+          Cerrar
+        </button>
+      </dialog>
+
+      <dialog className="dialogRegistro" open={openDialogEspEdit}>
+        <h2>Editar Especialidades</h2>
+        <form action="" onSubmit={handleSubmitEsp(enviarEdicion)}>
+          <input type="hidden" {...registerEsp("id_especialidad")} />
+          <input
+            placeholder="Nombre"
+            type="text"
+            {...registerEsp("nombre", {
+              required: "El nombre es obligatorio",
+              minLength: {
+                value: 3,
+                message: "Debe tener al menos 3 caracteres",
+              },
+            })}
+          />
+          {errorsEsp.nombre && <p>{errorsEsp.nombre.message}</p>}
+
+          <input
+            placeholder="Descripcion"
+            type="text"
+            {...registerEsp("descripcionEsp", {
+              required: "La descripcion es obligatoria",
+              minLength: {
+                value: 3,
+                message: "Debe tener al menos 3 caracteres",
+              },
+            })}
+          />
+
+          {errorsEsp.descripcionEsp && (
+            <p>{errorsEsp.descripcionEsp.message}</p>
+          )}
+
+          {fotoPrevia && (
+            <div>
+              <p>Imagen actual:</p>
+              <img
+                src={`http://localhost/pruebaServidor/${fotoPrevia}`}
+                alt="Vista previa"
+                style={{ width: "100px", marginBottom: "10px" }}
+              />
+            </div>
+          )}
+
+          <input
+            type="file"
+            accept="image/*"
+            {...registerEsp("fotoEsp", {
+              // Para EDICIÓN, el 'required' suele ser opcional,
+              // ya que si no elige nada, se queda la foto anterior.
+              validate: {
+                size: (files) =>
+                  !files[0] || files[0]?.size < 2000000 || "Máximo 2MB",
+                type: (files) =>
+                  !files[0] ||
+                  ["image/jpeg", "image/png"].includes(files[0]?.type) ||
+                  "Solo JPG o PNG",
+              },
+            })}
+          />
+
+          <input
+            placeholder="costo"
+            type="number"
+            {...registerEsp("costoEsp", {
+              required: "Debe registrar un numero de costo",
+            })}
+          />
+
+          {errorsEsp.costoEsp && <p>{errorsEsp.costoEsp.message}</p>}
+
+          <button className="enviar" type="submit">
+            Editar
+          </button>
+        </form>
+        <button type="button" onClick={cerrarDialogEdit}>
+          Cerrar
+        </button>
+      </dialog>
+    </div>
+  );
+}
+
+export default EspecialidadesMedicas;

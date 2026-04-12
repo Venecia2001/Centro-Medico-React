@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin_user",
+      "password": "123",
+      "role": "admin",
+      "email": "admin@example.com"
+    },
+    {
+      "id": 2,
+      "username": "juan_perez",
+      "password": "seguraABC_2024",
+      "role": "paciente",
+      "email": "juan@example.com"
+    },
+    {
+      "id": 3,
+      "username": "maria_garcia",
+      "password": "user789",
+      "role": "viewer",
+      "email": "maria@example.com"
+    },
+    {
+      "id": 4,
+      "username": "test_user",
+      "password": "testpassword",
+      "role": "viewer",
+      "email": "test@example.com"
+    }
+  ]
+}

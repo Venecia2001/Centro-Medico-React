@@ -1,0 +1,114 @@
+{
+  "diccionario_especialidades": [
+    {
+      "nombre": "Cardiología",
+      "descripcion": "Rama de la medicina interna que se ocupa del estudio, diagnóstico y tratamiento de las enfermedades del corazón y del sistema circulatorio.",
+      "enfoque": "Prevención de riesgos cardiovasculares, control de hipertensión y patologías del miocardio.",
+      "sintomas_comunes": [
+        "Palpitaciones",
+        "Dolor en el pecho",
+        "Dificultad para respirar",
+        "Desmayos"
+      ]
+    },
+    {
+      "nombre": "Pediatría",
+      "descripcion": "Especialidad médica que estudia al niño y sus enfermedades, abarcando desde el nacimiento hasta la adolescencia.",
+      "enfoque": "Supervisión del crecimiento y desarrollo, vacunación y tratamiento de enfermedades infantiles agudas.",
+      "sintomas_comunes": [
+        "Fiebre infantil",
+        "Problemas de crecimiento",
+        "Infecciones respiratorias",
+        "Cólicos"
+      ]
+    },
+    {
+      "nombre": "Dermatología",
+      "descripcion": "Especialidad encargada del estudio de la estructura y función de la piel, así como de las enfermedades que la afectan, incluyendo cabello y uñas.",
+      "enfoque": "Diagnóstico de lesiones cutáneas, tratamiento de acné, cáncer de piel y procedimientos estéticos médicos.",
+      "sintomas_comunes": [
+        "Erupciones",
+        "Manchas nuevas o cambiantes",
+        "Caída de cabello",
+        "Prurito (picazón)"
+      ]
+    },
+    {
+      "nombre": "Neurología",
+      "descripcion": "Disciplina que trata los trastornos del sistema nervioso, incluyendo el cerebro, la médula espinal y los nervios periféricos.",
+      "enfoque": "Manejo de enfermedades neurodegenerativas, epilepsia y trastornos del movimiento.",
+      "sintomas_comunes": [
+        "Migrañas crónicas",
+        "Entumecimiento",
+        "Pérdida de memoria",
+        "Temblores"
+      ]
+    },
+    {
+      "nombre": "Ginecología",
+      "descripcion": "Especialidad dedicada al cuidado del sistema reproductor femenino y la salud hormonal de la mujer.",
+      "enfoque": "Control ginecológico anual, planificación familiar y manejo de la menopausia.",
+      "sintomas_comunes": [
+        "Irregularidades menstruales",
+        "Dolor pélvico",
+        "Control prenatal",
+        "Quistes"
+      ]
+    },
+    {
+      "nombre": "Oftalmología",
+      "descripcion": "Especialidad médica que estudia las patologías del globo ocular, la musculatura ocular, sistema lagrimal y párpados.",
+      "enfoque": "Corrección de visión (lentes), cirugía de cataratas y tratamiento de glaucoma.",
+      "sintomas_comunes": [
+        "Visión borrosa",
+        "Irritación ocular",
+        "Pérdida de agudeza visual",
+        "Destellos"
+      ]
+    },
+    {
+      "nombre": "Psiquiatría",
+      "descripcion": "Rama de la medicina que se dedica al estudio de los trastornos mentales de origen genético, biológico o ambiental.",
+      "enfoque": "Evaluación clínica, diagnóstico de salud mental y prescripción de tratamiento farmacológico y terapéutico.",
+      "sintomas_comunes": [
+        "Ansiedad severa",
+        "Depresión",
+        "Trastornos del sueño",
+        "Cambios bruscos de humor"
+      ]
+    },
+    {
+      "nombre": "Traumatología",
+      "descripcion": "Parte de la medicina que se ocupa de las lesiones traumáticas de columna y extremidades que afectan a huesos, ligamentos y articulaciones.",
+      "enfoque": "Tratamiento de fracturas, esguinces, lesiones deportivas y cirugía ortopédica.",
+      "sintomas_comunes": [
+        "Dolor articular",
+        "Limitación de movimiento",
+        "Fracturas",
+        "Lesiones por esfuerzo"
+      ]
+    },
+    {
+      "nombre": "Endocrinología",
+      "descripcion": "Especialidad que estudia el sistema endocrino y las enfermedades provocadas por un funcionamiento inadecuado de las hormonas.",
+      "enfoque": "Manejo de diabetes, trastornos de la tiroides y problemas metabólicos.",
+      "sintomas_comunes": [
+        "Fatiga crónica",
+        "Aumento/pérdida de peso inexplicable",
+        "Sed excesiva",
+        "Intolerancia al frío/calor"
+      ]
+    },
+    {
+      "nombre": "Oncología",
+      "descripcion": "Especialidad médica que se dedica al diagnóstico y tratamiento de tumores benignos y malignos (cáncer).",
+      "enfoque": "Administración de quimioterapia, inmunoterapia y coordinación de cuidados paliativos o quirúrgicos.",
+      "sintomas_comunes": [
+        "Bultos anormales",
+        "Pérdida de peso severa",
+        "Sudoración nocturna",
+        "Cansancio extremo"
+      ]
+    }
+  ]
+}

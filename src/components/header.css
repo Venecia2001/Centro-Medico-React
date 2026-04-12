@@ -1,0 +1,1106 @@
+* {
+  box-sizing: border-box;
+}
+
+.nabvarPrincipal {
+  background-color: #37312f;
+  width: 100%;
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.logotipo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logotipo a {
+  text-decoration: none;
+  color: rgb(236, 236, 236);
+  margin-left: 8px;
+  font-size: 2rem;
+  font-family: fantasy;
+}
+
+.nabvarPrincipal ul {
+  list-style: none;
+  display: flex;
+}
+
+.enlaces a {
+  text-decoration: none;
+  color: white;
+}
+
+.enlaces li {
+  list-style: none;
+  margin-right: 8px;
+}
+
+.btn-logout {
+  border: none;
+  background-color: transparent;
+  color: white;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
+}
+
+footer {
+  background-color: #37312f;
+  color: #d4d4d4;
+  padding: 12px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+.tituloPrincipal {
+  font-size: 56px;
+  color: aliceblue;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 25px;
+  text-shadow: 1px 2px 3px #3a3a3a;
+}
+
+/* -----------------------------------------seccionPrimera---------------------------------- */
+
+.secccionPrimera {
+  width: 100%;
+  min-height: 90vh;
+  background-image: url(./imagenes/pexels-stars-1869447.jpg);
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.MensajeBienvenida {
+  width: 600px;
+  height: 360px;
+  /* margin: auto; */
+  /* border: 1px solid rgb(0, 128, 38);
+  background-color: rgb(55 49 47 / 51%); */
+  border-radius: 7px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  position: absolute;
+  top: 100px;
+  left: 165px;
+  font-size: 38px;
+  z-index: 20;
+  text-shadow: 2px 2px 6px black;
+}
+
+.buttonAgendar {
+  width: 50%;
+  height: 60px;
+  background-color: #0fa482;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 7px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.buttonAgendar:hover {
+  background-color: #26deb3;
+}
+
+.divImgRefenciaPrincipal {
+  width: 450px;
+  height: 450px;
+  background-image: url(./imagenes/cardiologa.jpg);
+  border-radius: 50%;
+  position: absolute;
+  right: 17%;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+}
+/* ----------------------------------------------ESPECIALIDADES------------------------------- */
+
+.areaEspecialidades {
+  width: 100%;
+  min-height: 70vh;
+  background: linear-gradient(180deg, #009a88 0%, #44ffbc 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(354deg, #b2ffe5 0%, #009475 100%);
+}
+
+.listEspecialidades {
+  width: 65%;
+  display: flex;
+  flex-wrap: wrap;
+  /* justify-content: space-between; */
+  margin-bottom: 25px;
+}
+
+.tarjEspecialidad {
+  text-decoration: none;
+  width: calc(32.33% - 10px);
+  height: 345px;
+  /* background-color: rgb(169, 241, 200); */
+  /* background-image: repeating-radial-gradient(
+    circle at 100% 100%,
+     transparent 0,
+     transparent 40px,
+   rgba(0, 0, 0, 0.1) 40px,
+    rgba(0, 0, 0, 0.1) 41px
+  ); */
+  border-radius: 9px;
+  color: rgb(225, 225, 225);
+  margin: 8px;
+  margin-right: 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+.tarjEspecialidad,
+.imagenEspecialida {
+  padding: 0 !important;
+}
+
+.nombreTitulo {
+  height: 20%;
+  /* background-color: #00837022; */
+  color: rgb(24, 24, 24);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.titiloEsp {
+  margin: auto;
+  background-color: #26dea9;
+  color: #ffffff;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-content: center;
+  width: 85%;
+  border-radius: 9px;
+  position: relative;
+  top: -30px;
+  text-shadow: 2px 2px 6px #5f5f5f;
+}
+
+.titiloEsp h3 {
+  margin: 0;
+}
+
+.imagenEspecialida {
+  width: 100%;
+  height: 80%;
+  border-radius: 7px 7px 0 0;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+}
+
+.imagenEspecialida img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.divInicialDoctoes {
+  width: 100%;
+  min-height: 70vh;
+  padding-top: 25px;
+  padding-left: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(197deg, #b2ffe5 0%, #009475 100%);
+}
+
+.divInicialDoctoes h2 {
+  margin: 0;
+}
+
+.divCentradoInicialDoctores {
+  width: 65%;
+  display: flex;
+  gap: 12px;
+  position: relative;
+}
+
+.divIntroEsp {
+  height: 450px;
+}
+
+.PresentacionDoctores {
+  width: 40%;
+  height: max-content;
+  background-color: #f8f8f8;
+  color: rgb(47, 47, 47);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  left: 90px;
+  top: 10px;
+  padding: 15px;
+  padding-top: 30px;
+  box-sizing: border-box;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(100, 120, 150, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.PresentacionDoctores h2 {
+  font-size: 28px;
+}
+
+.PresentacionDoctores p {
+  text-align: justify;
+  font-size: 21px;
+}
+
+.buttonEnlace {
+  width: 40%;
+  padding: 5px;
+  padding-bottom: 8px;
+  padding-top: 8px;
+  text-align: center;
+  background-color: #0fa482;
+  border-radius: 9px;
+  text-decoration: none;
+  color: white;
+}
+
+.buttonEnlace:hover {
+  background-color: #11dcac;
+}
+
+.PresentacionDoctores button {
+  margin-bottom: 15px;
+}
+
+.divImagenDePresentacion {
+  background-image: url(./imagenes/DotorInvitando.png);
+  background-size: cover;
+  background-position: center;
+  border-radius: 9px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Opcional */
+  width: 55%;
+}
+input[type="date"] {
+  color: white; /* Color del texto */
+  color-scheme: dark; /* Esto ajusta automáticamente el icono del calendario a blanco */
+}
+
+.NombreEspecial {
+  color: green;
+}
+
+/* --------------------------------------------FormulariosRegistro---------------------------------------------------------- */
+
+.seccionForm {
+  width: 100%;
+  min-height: 90vh;
+  background-image: url(./imagenes/pexels-stars-1869447.jpg);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* .formRegistro {
+  width: 400px;
+  min-height: 450px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  padding: 8px;
+  border-radius: 15px;
+  color: white;
+}
+
+.formRegistro input {
+  width: 40%;
+  margin-bottom: 15px;
+}
+
+.formRegistro button {
+  width: 30%;
+  height: 35px;
+  background-color: rgb(0, 144, 55);
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 7px;
+} */
+
+/* ------------------------------------------------------Form-------------------------------------------------------------------- */
+.fondoFormInicioSesion {
+  width: 100%;
+  min-height: 90vh;
+  background-image: url(./imagenes/fondoAlterno.jpg);
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.formInicioSesion {
+  width: 400px;
+  min-height: 450px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  padding: 8px;
+  border-radius: 15px;
+  color: white;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.CabazeraDeForm {
+  margin-bottom: 30px;
+  width: 95%;
+  margin-left: 18px;
+}
+
+.divInternoForm {
+  width: 95%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  padding: 8px;
+}
+
+.cajaImputForm {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.cajaImputForm input {
+  width: 95%;
+  height: 35px;
+  background-color: transparent;
+  border:
+    1px,
+    solid rgb(255, 255, 255);
+  margin: auto;
+  border-radius: 9px;
+  padding-left: 5px;
+}
+
+.cajaButtonForm {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  margin-top: 35px;
+}
+
+.cajaButtonForm button {
+  width: 95%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #11bb93 0%, #0a735b 100%);
+  border-radius: 9px;
+  border: none;
+  color: white;
+  font-weight: 700;
+}
+
+.cajaButtonForm button:hover {
+  background: linear-gradient(135deg, #23d4ab 0%, #24c9a3 100%);
+}
+
+.cajaButtonForm a {
+  text-decoration: none;
+  color: white;
+  margin-top: 15px;
+}
+
+.cajaButtonForm a:hover {
+  color: rgb(124, 220, 189);
+}
+
+/* ----------------------------------------------------PruebasFetch----------------------------------------------------------- */
+
+.divEntretenimiento {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.divBotones {
+  width: 35%;
+  height: 120px;
+  border-radius: 7px;
+  border: 1px solid rgb(53, 53, 53);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedorPokemones {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.tarjetaPokemon {
+  background-color: #491604;
+  margin: 8px;
+  color: aliceblue;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 7px;
+}
+
+.divDetallesPoke {
+  width: 70%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* -------------------------------------------------------AgendaDeCitas----------------------------------------------------- */
+
+.ModuloCitas {
+  width: 100%;
+  min-height: 90vh;
+  background-color: #c9ffe7;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+
+.cuadroFormDatosConsultas {
+  width: 95%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.cuadroFormDatosConsultas form {
+  width: 70%;
+  min-height: 450px;
+  padding: 8px;
+  background-color: rgb(47, 47, 47);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #626262;
+}
+
+.cajaFormConsulta {
+  width: 80%;
+  height: 60px;
+  padding: 8px;
+  margin: auto;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+  background-color: whitesmoke;
+  color: #37312f;
+  align-items: center;
+}
+
+.divInternoFormConsultas {
+  width: 90%;
+  /* min-height: 400px; */
+  /* background-color: #0fa482; */
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  gap: 2px;
+}
+
+.EspacioEspMed {
+  width: 50%;
+  min-height: 270px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.espacioCalendarioHora {
+  width: 50%;
+  min-height: 90%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.camposForm {
+  width: 95%;
+  min-height: 75px;
+  margin: auto;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  background-color: whitesmoke;
+  color: #37312f;
+  padding-top: 15px;
+}
+
+.terminosCondiciones {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.camposFormSelectMedico {
+  width: 95%;
+  min-height: 80px;
+  margin: auto;
+  padding: 8px;
+  margin-bottom: 12px;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: whitesmoke;
+  color: #37312f;
+}
+
+.listMedicoEsp {
+  list-style: none;
+  width: 75%;
+  margin: auto;
+  margin-bottom: 15px;
+  background-color: #ddddddbe;
+  color: #2b2b2b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 9px;
+  overflow: hidden;
+  padding-left: 8px;
+}
+
+.listMedicoEsp h3 {
+  margin: auto;
+}
+
+.activo {
+  border: 1px solid rgba(0, 182, 27, 0.2); /* Un borde casi invisible */
+
+  /* box-shadow: x-offset y-offset blur spread color */
+  box-shadow: 0 0 6px 2px rgba(0, 168, 126, 0.5);
+
+  /* Para que el efecto sea aún más suave, añade una transición al elemento base */
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.alert-error {
+  color: white;
+}
+
+.disponible {
+  background-color: green !important;
+  color: white !important;
+  border-radius: 25% !important;
+  margin: 1px !important;
+}
+
+.lunes {
+  background-color: #00a8a098 !important;
+  color: white !important;
+  border-radius: 25% !important;
+}
+
+.martes {
+  background-color: #ffdd00 !important;
+  color: white !important;
+  border-radius: 25% !important;
+}
+
+.miercoles {
+  background-color: #020083 !important;
+  color: white !important;
+  border-radius: 25% !important;
+}
+
+.jueves {
+  background-color: #790000 !important;
+  color: white !important;
+  border-radius: 25% !important;
+}
+
+.viernes {
+  background-color: #00a67ab7 !important;
+  color: white !important;
+  border-radius: 25% !important;
+}
+
+.desable {
+  background-color: rgba(92, 92, 92, 0.107) !important;
+  color: #979797 !important;
+  border-radius: 25% !important;
+  margin: 1px !important;
+}
+
+.flatpickr-input {
+  display: none;
+}
+
+.flatpickr-calendar {
+  margin: auto !important;
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+}
+
+.campoSelectEspecialidades {
+  min-height: 550px;
+  padding-bottom: 20px;
+}
+
+.campoSelectEspecialidades label {
+  margin-bottom: 15px;
+}
+
+.tituloSecundarioCitas {
+  margin: 0%;
+  margin-top: 5px;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.campoSelectEspecialidades ul {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.camposForm input {
+  width: 100%;
+  height: 40px;
+  border-radius: 7px;
+  color: white;
+  background-color: #51515156;
+}
+
+.interuptor {
+  height: 15px !important;
+}
+
+.camposForm select {
+  width: 100%;
+  height: 40px;
+  border-radius: 7px;
+  color: white;
+  background-color: #51515156;
+}
+
+.camposForm option {
+  width: 100%;
+  height: 40px;
+  border-radius: 7px;
+  color: white;
+  background-color: #393939f5;
+  font-size: 16px;
+}
+
+.campoDeSubmit {
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.campoDeSubmit button {
+  width: 100%;
+  height: 45px;
+  border: none;
+  border-radius: 9px;
+  background-color: #0fa482;
+  color: #f6f6f6;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.campoDeSubmit button:hover {
+  background-color: #16c69d;
+}
+
+.alert-success {
+  color: white;
+}
+
+.flatpickr-day.selected {
+  background: #2196f3 !important; /* Tu color preferido */
+  border-color: #2196f3 !important;
+  color: white !important;
+}
+
+/* --------------------------------------------------seccionMedicos-------------------------------------------------------------- */
+
+.seccionMedicos {
+  width: 100%;
+  min-height: 75vh;
+  background: linear-gradient(180deg, #ffffff 0%, #b7ffe9 100%);
+}
+
+.seccionCentralDoctores {
+  width: 70%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.areaDeBuscador {
+  width: 95%;
+  min-height: 100px;
+  margin: auto;
+  margin-top: 15px;
+  margin-bottom: 20px;
+  background: rgb(73 196 169 / 67%);
+  /* El efecto de desenfoque */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  /* Un borde muy fino para dar definición */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 9px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.divFormBusquedaFiltro {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.areaDeBuscador form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.cajaTextoBusquea {
+  width: 50%;
+  display: flex;
+  flex-direction: row;
+}
+
+.cajaTextoBusquea input[type="text"] {
+  width: 55%;
+  height: 35px;
+  background-color: rgb(246, 246, 246);
+  border: none;
+  border-radius: 9px;
+  color: rgb(39, 39, 39);
+  padding: 1px;
+  margin-right: 12px;
+}
+
+.cajaTextoBusquea input[type="text"]::placeholder {
+  color: rgba(61, 61, 61, 0.7);
+}
+
+.etiqueta-sort {
+  display: flex;
+  align-items: center;
+  color: whitesmoke;
+  font-size: 0.8rem;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.etiqueta-sort input {
+  margin-right: 5px;
+  cursor: pointer;
+  /* Puedes darle un color verde médico si quieres */
+  accent-color: #02813776;
+}
+
+/* .cajaTextoBusquea button {
+  width: 30%;
+  height: 35px;
+  border: none;
+  border-radius: 9px;
+  color: rgb(32, 32, 32);
+  text-align: center;
+} */
+
+.cajaSelectFilter {
+  display: flex;
+  flex-direction: column;
+  width: 50%;
+  position: relative;
+}
+
+.cajaSelectFilter select {
+  width: 50%;
+  height: 35px;
+  color: rgb(38, 38, 38);
+  font-weight: 700;
+  border: none;
+  border-radius: 9px;
+  position: relative;
+  left: 48%;
+  background-color: #e5e5e5;
+}
+
+.tituloSeccionDoctores {
+  font-size: 3.1rem;
+  color: #008969;
+  text-shadow: 2px 2px 6px #a9a9a9;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+
+.formularioDeBusqueda {
+  width: 80%;
+  display: flex;
+}
+
+.resultadosDoctores {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.CardDoctor {
+  width: 270px;
+  min-height: 250px;
+
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: 6px;
+  box-shadow: 0 15px 35px rgba(100, 120, 150, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.espacioImagenDr {
+  width: 100%;
+  height: 180px;
+  background-color: #82d7c4;
+  border-top-left-radius: 9px;
+  border-top-right-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.espacioImagenDr img {
+  border-radius: 50%;
+  width: 60%;
+  height: 98%;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  margin-top: 2px;
+  margin-bottom: 2px;
+}
+
+.descripcionDr {
+  width: 100%;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 15px;
+}
+
+.descripcionDr h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.descripcionDr h4 {
+  font-size: 0.9rem;
+  color: rgb(74, 74, 74);
+  margin-top: 5px;
+  margin-bottom: 10px;
+}
+
+.btnLinkConsultas {
+  width: 50%;
+  height: 35px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #008969;
+  color: white;
+  border-radius: 9px;
+  border: none;
+  padding: 5px;
+}
+
+/* ----------------------------------------------------------detallesDeLaEspecialidad-------------------------------- */
+
+.detallesDeLaEspecialidad {
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: linear-gradient(180deg, #ffffff 0%, #b7ffe9 100%);
+  background: (
+    90deg,
+    rgba(120, 120, 120, 0.31) 1px,
+    transparent 1px
+  ); /* Líneas verticales */
+}
+
+.InfoEspecialidad {
+  width: 70%;
+  min-height: 485px;
+  display: flex;
+  flex-direction: row-reverse;
+  margin: auto;
+  padding: 10px;
+  gap: 8px;
+  border-radius: 15px;
+  /* x-offset | y-offset | blur | spread | color */
+  /* Usamos un azul grisáceo (rgba 100, 120, 150) con baja opacidad */
+  box-shadow: 0 15px 35px rgba(100, 120, 150, 0.15);
+
+  transition: transform 0.3s ease; /* Para que al pasar el mouse se mueva suave */
+}
+
+.apartadoInformacion {
+  width: 50%;
+  padding: 7px;
+}
+
+.apartadoInformacion h1 {
+  font-size: 3.2rem;
+  font-family: sans-serif;
+  color: #3ec1a2;
+}
+
+.descripcionEspecialdiad {
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.costoEspecialidad {
+  font-size: 1.8rem;
+  color: rgb(91, 91, 91);
+}
+
+.precio {
+  color: rgb(0, 121, 0);
+}
+
+.botonConsultasConDatos {
+  width: 180px;
+  height: 50px;
+  border: none;
+  border-radius: 9px;
+  background-color: #0fa482;
+  color: #f6f6f6;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.botonConsultasConDatos:hover {
+  background-color: #07c296;
+}
+
+.apartadoImg {
+  /* width: 50%;
+  background-color: #eea78e; */
+  float: left; /* Clave para shape-outside */
+  width: 60%; /* Ocupa la mayor parte */
+  height: auto; /* Se ajusta a la imagen */
+
+  /* --- MAGIA CSS: Da forma y flujo de texto --- */
+
+  /* Crea el borde curvo invisible para el texto */
+  shape-outside: ellipse(120% 100% at -20% 50%);
+
+  /* Opcional: añade espacio entre la curva y el texto */
+  shape-margin: 20px;
+}
+
+.apartadoImg img {
+  /* width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  width: 100%;
+  height: 400px; 
+  object-fit: cover;
+
+  clip-path: ellipse(120% 100% at -20% 50%); */
+}
+
+.apartadoImg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  /* --- MAGIA CSS: Recorta la imagen en forma cóncava --- */
+
+  /* Misma forma que shape-outside para que coincidan visualmente */
+  clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+}

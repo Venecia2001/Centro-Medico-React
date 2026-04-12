@@ -1,0 +1,104 @@
+{
+  "doctores": [
+    {
+      "id": 1,
+      "nombre": "Dra. Elena Rodríguez",
+      "especialidad": "Cardiología",
+      "experiencia_años": 15,
+      "correo": "elena.rodriguez@hospital.com",
+      "telefono": "+52 555-0101",
+      "disponibilidad": true,
+      "rating": 4.9
+    },
+    {
+      "id": 2,
+      "nombre": "Dr. Julián Mendieta",
+      "especialidad": "Pediatría",
+      "experiencia_años": 8,
+      "correo": "julian.mendieta@hospital.com",
+      "telefono": "+52 555-0102",
+      "disponibilidad": false,
+      "rating": 4.7
+    },
+    {
+      "id": 3,
+      "nombre": "Dra. Sofía Casas",
+      "especialidad": "Dermatología",
+      "experiencia_años": 12,
+      "correo": "sofia.casas@clinicaderma.com",
+      "telefono": "+54 11 4444-0203",
+      "disponibilidad": true,
+      "rating": 4.8
+    },
+    {
+      "id": 4,
+      "nombre": "Dr. Ricardo Alarcón",
+      "especialidad": "Neurología",
+      "experiencia_años": 20,
+      "correo": "r.alarcon@neurocentro.com",
+      "telefono": "+34 912 345 678",
+      "disponibilidad": true,
+      "rating": 5.0
+    },
+    {
+      "id": 5,
+      "nombre": "Dra. Mónica Silva",
+      "especialidad": "Ginecología",
+      "experiencia_años": 10,
+      "correo": "monica.silva@saludmujer.com",
+      "telefono": "+56 2 2345 6789",
+      "disponibilidad": true,
+      "rating": 4.6
+    },
+    {
+      "id": 6,
+      "nombre": "Dr. Fernando Torres",
+      "especialidad": "Oftalmología",
+      "experiencia_años": 6,
+      "correo": "f.torres@visioncentral.com",
+      "telefono": "+57 300 123 4567",
+      "disponibilidad": false,
+      "rating": 4.5
+    },
+    {
+      "id": 7,
+      "nombre": "Dra. Beatriz Luna",
+      "especialidad": "Psiquiatría",
+      "experiencia_años": 18,
+      "correo": "b.luna@mentesana.com",
+      "telefono": "+52 555-0107",
+      "disponibilidad": true,
+      "rating": 4.9
+    },
+    {
+      "id": 8,
+      "nombre": "Dr. Hugo Paredes",
+      "especialidad": "Traumatología",
+      "experiencia_años": 5,
+      "correo": "hugo.paredes@huesosynervios.com",
+      "telefono": "+52 555-0108",
+      "disponibilidad": true,
+      "rating": 4.2
+    },
+    {
+      "id": 9,
+      "nombre": "Dra. Valeria Gómez",
+      "especialidad": "Endocrinología",
+      "experiencia_años": 11,
+      "correo": "v.gomez@clinica.com",
+      "telefono": "+54 11 4444-0209",
+      "disponibilidad": true,
+      "rating": 4.7
+    },
+    {
+      "id": 10,
+      "nombre": "Dr. Carlos Ruiz",
+      "especialidad": "Oncología",
+      "experiencia_años": 25,
+      "correo": "c.ruiz@oncologia.com",
+      "telefono": "+34 912 345 910",
+      "disponibilidad": false,
+      "rating": 5.0
+    }
+  ]
+}

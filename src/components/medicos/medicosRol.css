@@ -1,0 +1,284 @@
+body {
+  background-color: rgba(213, 63, 8, 0.57);
+}
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f9;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: #1e293b;
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Logo */
+.sidebar-logo {
+  margin-bottom: 30px;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Navegación */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Links */
+.sidebar-link {
+  padding: 10px 15px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #cbd5e1;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #334155;
+  color: white;
+}
+
+/* Activo */
+.sidebar-link.active {
+  background-color: #3b82f6;
+  color: white;
+}
+
+/* Logout */
+.logout {
+  margin-top: auto;
+  background-color: #dc2626;
+  color: white;
+}
+
+.logout:hover {
+  background-color: #b91c1c;
+}
+
+/* Contenido */
+.admin-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.admin-body {
+  width: 90%;
+  display: flex;
+}
+
+.divPrincipalPanelInicial {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+
+.divCentralDinamico {
+  width: 100%;
+  background-color: #93bdf7a4;
+  margin-left: 25px;
+}
+
+.divCentralDatosMedico {
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+}
+
+.Datos {
+  width: 50%;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+}
+
+.ulCentral {
+  list-style: none;
+}
+
+.itenMedico {
+  margin-bottom: 12px;
+}
+
+.dialogGeneral {
+  position: fixed; /* Se mantiene fijo en la pantalla */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* El truco mágico para el centro exacto */
+  width: 40%;
+  min-height: 400px;
+  padding: 12px;
+  background-color: #0a648ff4;
+  border: none;
+  border-radius: 9px;
+  color: white;
+
+  max-height: 85vh; /* Limita la altura al 85% de la ventana del navegador */
+  overflow-y: auto; /* Crea una barra de desplazamiento si el contenido crece */
+  box-sizing: border-box;
+
+  /* position: relative; */
+  /* display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center; */
+}
+
+.divDialogRegistro {
+  width: 95%;
+  margin: auto;
+  position: relative;
+}
+
+.dialogGeneral form {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.dialogGeneral input {
+  width: 70%;
+  height: 35px;
+  background-color: transparent;
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 2px solid white;
+  color: rgb(255, 255, 255);
+}
+
+input::placeholder {
+  color: #ffffff;
+  font-style: italic;
+  font-size: 16px;
+  opacity: 1;
+}
+
+.btn_close {
+  position: absolute;
+  top: -12px;
+  right: -23px;
+  width: 40px;
+  height: 40px;
+  background-color: #b91c1c;
+  color: whitesmoke;
+  border: none;
+  border-radius: 9px;
+}
+
+.divSecundario {
+  width: 90%;
+  min-height: 190px;
+  margin-bottom: 10px;
+  background-color: #44adc335;
+  border-radius: 7px;
+}
+
+.DatosPersonales {
+  flex-direction: column;
+  justify-content: center;
+  /* align-items: center; */
+  background-color: #44adc335;
+  padding: 2px;
+  border-radius: 7px;
+  border: none;
+}
+
+.divCargarFoto {
+  display: flex;
+  gap: 8px;
+}
+
+.espacioFormImagen {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* align-items: center; */
+  background-color: #44adc335;
+  padding: 2px;
+  border-radius: 7px;
+}
+
+.espacioFormImagen input,
+.espacioFormImagen button {
+  width: 100%; /* Obligas a que respeten el 50% del padre */
+  box-sizing: border-box; /* Evita que el padding sume al ancho */
+}
+
+.FotoUsuarioLogueado {
+  width: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #44adc335;
+  padding: 2px;
+  border-radius: 7px;
+}
+
+.contenedor_subir_foto form {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  font-size: 12px;
+  margin: auto;
+}
+
+.contenedor_subir_foto h3 {
+  text-align: center;
+}
+
+.contenedor_subir_foto input {
+  margin-bottom: 10px;
+}
+
+/* ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ */
+
+.PanelRegistroHorarios {
+  width: 80%;
+  min-height: 100px;
+  background-color: #00214feb;
+  color: white;
+  display: flex;
+  align-items: center;
+  margin: auto;
+  padding: 10px;
+  border-radius: 9px;
+}
+
+.PanelRegistroHorarios form {
+  width: 95%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.PanelPrincipalHorarios {
+  display: flex;
+  flex-direction: column;
+}
+
+.tituloPrincipalHorario {
+  font-size: 32px;
+  text-align: center;
+}

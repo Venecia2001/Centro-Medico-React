@@ -179,7 +179,7 @@ function PanelInicial() {
 
   return (
     <div className="divPrincipalPanelInicial">
-      <h1>Bienvenido {user.username}</h1>
+      <h1 className="titulosPrincipales">Bienvenido {user?.nombre}</h1>
       <table className="tableUser">
         <thead>
           <tr>
@@ -205,14 +205,20 @@ function PanelInicial() {
               <td>{user.telefono}</td>
               <td>{user.nombre_rol}</td>
               <td>
-                <button onClick={() => handleEditUser(user.cedula)}>
-                  Editar
-                </button>
+                <span
+                  onClick={() => handleEditUser(user.cedula)}
+                  class="material-symbols-outlined icon__edit"
+                >
+                  edit
+                </span>
               </td>
               <td>
-                <button onClick={() => handleDelete(user.id_usuario)}>
-                  Eliminar
-                </button>
+                <span
+                  onClick={() => handleDelete(user.id_usuario)}
+                  class="material-symbols-outlined icons__delete"
+                >
+                  delete
+                </span>
               </td>
             </tr>
           ))}
@@ -222,7 +228,9 @@ function PanelInicial() {
             <td>Total </td>
             <td>{usuariosRegistrados.length}</td>
             <td>
-              <button onClick={openDialog}>Agregar Usuario</button>
+              <button className="butonAgregar" onClick={openDialog}>
+                Agregar Usuario
+              </button>
             </td>
           </tr>
         </tfoot>

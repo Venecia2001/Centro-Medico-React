@@ -172,7 +172,10 @@ function EspecialidadesMedicas() {
 
   return (
     <div>
-      <h2>Especialidades</h2>
+      <h2 className="titulosPrincipales">Especialidades</h2>
+      <button onClick={openDialog} className="botonAgregarEsp">
+        Agregar Usuario
+      </button>
       <table className="tableUserEspecialidad">
         <thead>
           <th>N_Especialidad</th>
@@ -192,26 +195,33 @@ function EspecialidadesMedicas() {
                   src={`http://localhost/pruebaServidor/${esp.foto_relac}`}
                   alt="foto"
                   style={{
-                    width: "120px",
-                    height: "120px",
+                    width: "90px",
+                    height: "90px",
                     borderRadius: "5%",
                   }}
                 />
               </td>
               <td>$ {esp.costo}</td>
               <td>
-                <button onClick={() => handleEditEsp(esp)}>Editar</button>
+                <span
+                  onClick={() => handleEditEsp(esp)}
+                  class="material-symbols-outlined icon__edit"
+                >
+                  edit
+                </span>
               </td>
               <td>
-                <button onClick={() => handleDelete(esp.id_especialidad)}>
-                  Eliminar
-                </button>
+                <span
+                  onClick={() => handleDelete(esp.id_especialidad)}
+                  class="material-symbols-outlined icons__delete"
+                >
+                  delete
+                </span>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      <button onClick={openDialog}>Agregar Usuario</button>
 
       <dialog className="dialogRegistro" open={openDialogEsp}>
         <h2>Registro De Especialidades</h2>
@@ -352,8 +362,12 @@ function EspecialidadesMedicas() {
             Editar
           </button>
         </form>
-        <button type="button" onClick={cerrarDialogEdit}>
-          Cerrar
+        <button
+          type="button"
+          onClick={cerrarDialogEdit}
+          className="btnCancelDialogEdit"
+        >
+          X
         </button>
       </dialog>
     </div>

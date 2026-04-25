@@ -8,7 +8,7 @@ function Especialides() {
   console.log(especialidades);
 
   return (
-    <div className="areaEspecialidades">
+    <div className="areaEspecialidades" id="especialidades">
       <h2 className="tituloPrincipal">Especialidades Medicas</h2>
       <section className="listEspecialidades">
         {especialidades &&

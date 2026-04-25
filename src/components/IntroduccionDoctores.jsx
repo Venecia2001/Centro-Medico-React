@@ -5,7 +5,10 @@ function IntroduccionDoctores() {
   return (
     <div className="divInicialDoctoes">
       <div className="divCentradoInicialDoctores">
-        <div className="divIntroEsp PresentacionDoctores">
+        <div
+          className="divIntroEsp PresentacionDoctores"
+          id="IntroduccionDoctores"
+        >
           <h2>Especialistas</h2>
           <p>
             Contamos con un equipo de especialistas certificados, formados en

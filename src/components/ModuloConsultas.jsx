@@ -80,11 +80,15 @@ function useHorarioDeMedico({ medicoSelectForm }) {
 function ModuloConsultas() {
   const [mensaje, setMensaje] = useState(null);
   const [tipoMensaje, setTipoMensaje] = useState(null);
+  const [horaSeleccionadaDispinible, setHoraSeleccionadaDispinible] =
+    useState(false);
+
+  console.log("esta disponible o no", horaSeleccionadaDispinible);
 
   const { especialidades } = useFetchEsp();
   const { user } = useAuth();
   const [medicoSeleccionado, setMedicoSeleccionado] = useState(null);
-  // const { horarioEspecifico } = useHorarioDeMedico({ medicoSeleccionado });
+
   const { id_especialidad, id_medico } = useParams();
   const {
     register,
@@ -109,8 +113,6 @@ function ModuloConsultas() {
   const especialidadSeleccionada = watch("especialidad");
   const { medicos } = useFetchMedicos(especialidadSeleccionada);
 
-  console.log("Especialidad detectada desde URL:", especialidadSeleccionada);
-
   const medicoSelectForm = watch("medicoSelect");
   const { horarioEspecifico } = useHorarioDeMedico({ medicoSelectForm });
   const [fechaSeleccionada, setFechaSeleccionada] = useState(null);
@@ -118,7 +120,49 @@ function ModuloConsultas() {
 
   const diasDisponibles = horarioEspecifico?.map((h) => h.dia) || [];
 
-  console.log(diasDisponibles);
+  const horaSeleccionada = watch("hora");
+
+  // Puedes usar useEffect para reaccionar al cambio
+  useEffect(() => {
+    const fechaOriginal = new Date(fechaSeleccionada);
+
+    const fechaFormateada = fechaOriginal.toISOString().split("T")[0];
+
+    // console.log(
+    //   "La nueva hora es:",
+    //   horaSeleccionada,
+    //   medicoSelectForm,
+    //   fechaFormateada,
+    // );
+    const getValidacionHoras = async () => {
+      const response = await fetch(
+        "http://localhost/pruebaServidor/validacionHorario.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            hora: horaSeleccionada, // Nueva variable enviada
+            fecha: fechaFormateada,
+            medico_id: medicoSelectForm, // Nueva variable enviada
+          }),
+        },
+      );
+
+      const result = await response.json();
+      setHoraSeleccionadaDispinible(result.horaOcupada);
+      if (result.success) {
+        setTipoMensaje("error");
+        setMensaje("❌ " + result.message);
+      } else {
+        setTipoMensaje("success");
+        setMensaje("✅ " + result.message);
+      }
+    };
+
+    getValidacionHoras();
+  }, [horaSeleccionada]);
 
   useEffect(() => {
     if (!fechaSeleccionada) return;
@@ -205,7 +249,7 @@ function ModuloConsultas() {
           <h2>Datos de Consulta Medica</h2>
           <div className="cajaFormConsulta">
             <h3>
-              Cita para : {user.nombre} {user.apellido}
+              Cita para : {user?.nombre} {user?.apellido}
             </h3>
             <div className="terminosCondiciones">
               <label htmlFor="">Terminos y condiciones</label>
@@ -221,7 +265,7 @@ function ModuloConsultas() {
             </div>
             <input
               type="hidden"
-              value={user && user.id}
+              value={user && user?.id}
               {...register("idPaciente")}
             />
           </div>
@@ -351,7 +395,17 @@ function ModuloConsultas() {
               </div>
 
               <div className="camposForm campoDeSubmit">
-                <button type="submit">Confirmar Consulta</button>
+                <button
+                  disabled={horaSeleccionadaDispinible}
+                  type="submit"
+                  className={
+                    horaSeleccionadaDispinible
+                      ? "btn-deshabilitado"
+                      : "btn-activo"
+                  }
+                >
+                  Confirmar Consulta
+                </button>
                 {mensaje && (
                   <div
                     className={

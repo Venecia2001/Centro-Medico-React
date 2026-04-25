@@ -67,7 +67,7 @@ function GestionDeCitas() {
 
   return (
     <div className="gestionDeCitasMedicas">
-      <h2>Citas registradas este fin de semana local</h2>
+      <h2>Citas Registradas</h2>
 
       <table className="tableUser">
         <thead>
@@ -98,9 +98,12 @@ function GestionDeCitas() {
                 <td>{cita.terminos}</td>
                 <td>{cita.estado}</td>
                 <td>
-                  <button onClick={() => handleStatus(cita.id_consulta)}>
-                    Cancelar
-                  </button>
+                  <span
+                    onClick={() => handleStatus(cita.id_consulta)}
+                    class="material-symbols-outlined  sidebar__icons icons__cancel"
+                  >
+                    cancel
+                  </span>
                 </td>
               </tr>
             ))}

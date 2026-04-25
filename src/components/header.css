@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+body {
+  background: linear-gradient(180deg, #ffffff 0%, #b7ffe9 100%);
+}
+
 .nabvarPrincipal {
   background-color: #37312f;
   width: 100%;
@@ -33,11 +37,26 @@
 .enlaces a {
   text-decoration: none;
   color: white;
+  font-size: 1.1rem;
+}
+
+.enlaces button {
+  text-decoration: none;
+  color: white;
+  font-size: 1.1rem;
+}
+
+.letraEnlace:hover {
+  color: #0fa482;
 }
 
 .enlaces li {
   list-style: none;
-  margin-right: 8px;
+  margin-right: 10px;
+}
+
+.enlacesMovil {
+  display: none;
 }
 
 .btn-logout {
@@ -64,7 +83,7 @@ footer p {
 }
 
 .tituloPrincipal {
-  font-size: 56px;
+  font-size: 3rem;
   color: aliceblue;
   font-weight: 700;
   text-align: center;
@@ -87,7 +106,7 @@ footer p {
 
 .MensajeBienvenida {
   width: 600px;
-  height: 360px;
+  min-height: 360px;
   /* margin: auto; */
   /* border: 1px solid rgb(0, 128, 38);
   background-color: rgb(55 49 47 / 51%); */
@@ -119,6 +138,7 @@ footer p {
   display: flex;
   justify-content: center;
   align-items: center;
+  font-size: 21px;
 }
 
 .buttonAgendar:hover {
@@ -140,7 +160,7 @@ footer p {
 
 .areaEspecialidades {
   width: 100%;
-  min-height: 70vh;
+  min-height: 50vh;
   background: linear-gradient(180deg, #009a88 0%, #44ffbc 100%);
   display: flex;
   flex-direction: column;
@@ -279,7 +299,9 @@ footer p {
 }
 
 .PresentacionDoctores h2 {
-  font-size: 28px;
+  font-size: 32px;
+  color: #0fa482;
+  /* text-shadow: 2px 2px 6px #aeaeae; */
 }
 
 .PresentacionDoctores p {
@@ -531,7 +553,7 @@ input[type="date"] {
   width: 70%;
   min-height: 450px;
   padding: 8px;
-  background-color: rgb(47, 47, 47);
+  background-color: rgb(73 73 73);
   border-radius: 7px;
   display: flex;
   flex-direction: column;
@@ -778,6 +800,11 @@ input[type="date"] {
   background: #2196f3 !important; /* Tu color preferido */
   border-color: #2196f3 !important;
   color: white !important;
+}
+
+.btn-deshabilitado {
+  background-color: #6b6b6b !important;
+  color: rgb(157, 157, 157) !important;
 }
 
 /* --------------------------------------------------seccionMedicos-------------------------------------------------------------- */
@@ -1103,4 +1130,526 @@ input[type="date"] {
 
   /* Misma forma que shape-outside para que coincidan visualmente */
   clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+}
+
+/* 
+----------------------------------------------Historial Consultas ---------------------------------------------------- */
+
+.historialDivPrincipal {
+  width: 100%;
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+}
+
+.cajaWithRegistros {
+  width: 70%;
+  min-height: 400%;
+  background-color: #009a88;
+}
+
+.divConsultasPaciente {
+  width: 75%;
+  height: 78px;
+  margin: auto;
+  background-color: #a0a0a0;
+  display: flex;
+  gap: 1px;
+  border-radius: 9px;
+  margin-bottom: 12px;
+  /* padding: 3px;
+  padding-top: 0px; */
+}
+
+.itenConsulta {
+  width: 17.5%;
+  background-color: #e1e1e1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.iconoRef {
+  width: 100%;
+  background-color: #009a2fa8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40%;
+  padding: 3px;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  color: #eaffeb; /* El verde que usas en tu diseño */
+  vertical-align: middle;
+  font-size: 28px;
+  font-variation-settings: "wght" 300;
+}
+
+.infoRef {
+  width: 95%;
+  padding: 3px;
+  height: 70%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgb(28, 28, 28);
+}
+
+.NombrePaciente {
+  border-top-left-radius: 9px;
+  border-bottom-left-radius: 9px;
+}
+
+.itenEdit {
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
+  display: flex;
+  width: 12%;
+}
+
+.itenEdit-delete {
+  width: 50%;
+}
+
+.iconosDeEdit {
+  width: 100%;
+  height: 40%;
+  margin-top: 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+.infoDividida {
+  display: flex;
+  justify-content: space-around;
+}
+
+.dialogReprogramarCita {
+  position: fixed; /* Se mantiene fijo en la pantalla */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* El truco mágico para el centro exacto */
+  width: 40%;
+  height: 400px;
+  background-color: #9d9d9d;
+  border: none;
+  border-radius: 9px;
+}
+
+.divFormReprogramar {
+  width: 98%;
+  height: 90%;
+  background-color: burlywood;
+  margin: auto;
+}
+
+.iconoCancelacion {
+  color: rgb(255, 106, 106);
+}
+
+.iconoCancelacion:hover {
+  color: rgb(255, 21, 21);
+}
+
+.TituloPrincipal {
+  color: whitesmoke;
+  font-size: 3rem;
+  text-align: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: rgb(61 61 61);
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 2px solid #00808069;
+}
+
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: red;
+}
+
+.modal-header h2 {
+  color: #00a884;
+  margin-bottom: 10px;
+  text-shadow: none;
+  font-size: 42px;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.btn-primary {
+  background-color: #00a884; /* El verde de tu botón original */
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: #00a884;
+  border: 2px solid #00a884;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.parrafoDeExplicacion {
+  font-size: 32px;
+  color: whitesmoke;
+}
+
+.menu-toggle {
+  display: none; /* Escondido en PC */
+  flex-direction: column;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.bar {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 4px 0;
+  transition: 0.4s;
+}
+
+.menu-toggle.is-active .bar:nth-child(2) {
+  opacity: 0; /* Desaparece la barra del medio */
+}
+
+.menu-toggle.is-active .bar:nth-child(1) {
+  transform: translateY(11px) rotate(45deg); /* Cruza la de arriba */
+}
+
+.menu-toggle.is-active .bar:nth-child(3) {
+  transform: translateY(-11px) rotate(-45deg); /* Cruza la de abajo */
+}
+
+/* --- ESTILOS PARA MÓVIL (Media Query) --- */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: flex; /* Aparece el botón */
+  }
+
+  .nav-links {
+    display: none; /* Escondemos los links por defecto */
+    flex-direction: column;
+    position: absolute;
+    top: 70px; /* Debajo del navbar */
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    text-align: center;
+  }
+
+  /* Clase que añadiremos con JS para mostrar el menú */
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nabvarPrincipal ul {
+    display: none;
+  }
+
+  .enlacesMovil {
+    display: flex;
+  }
+}
+
+/* .....................................................Responsive........................................................... */
+
+@media (max-width: 480px) {
+  .MensajeBienvenida {
+    width: 90%; /* Dale más espacio en móvil, 55% es muy poco para texto largo */
+
+    /* Centrado para elementos absolutos */
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    /* Opcional: si prefieres que no esté centrado verticalmente, 
+       solo ajusta el left y quita el transform de arriba */
+    /* left: 5%; */
+  }
+
+  .buttonAgendar {
+    width: 80%;
+    height: 50px;
+  }
+
+  .divImgRefenciaPrincipal {
+    width: 95%;
+    height: 400px;
+    /* background-image: url(/src/components/imagenes/cardiologa.jpg); */
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url("/src/components/imagenes/cardiologa.jpg");
+    border-radius: 50%;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    background-size: cover;
+    background-position: center;
+  }
+
+  .enlaces {
+    display: none;
+  }
+
+  .enlacesMovil {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 65px; /* Debajo del navbar */
+    left: 0;
+    width: 100%;
+    background-color: rgba(39, 39, 39, 0.9);
+    padding: 0; /* Elimina márgenes internos por defecto de las listas */
+    color: white;
+    font-size: 1.8rem;
+    text-align: center;
+    z-index: 50;
+  }
+
+  .nav-links li {
+    margin-bottom: 14px;
+    border-bottom: 1px solid white;
+    padding-bottom: 5px;
+  }
+
+  .nav-links li a {
+    color: #009475;
+    text-decoration: none;
+    margin-bottom: 7px;
+  }
+
+  .nav-links li a:hover {
+    color: #11ddb1;
+  }
+
+  /* -----------------------------------------------seccion
+    Especialidades
+    ----------------------------------------------------- */
+
+  .listEspecialidades {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    /* justify-content: space-between; */
+    margin-bottom: 25px;
+    align-items: center;
+  }
+
+  .tarjEspecialidad {
+    width: 85%;
+  }
+
+  .divCentradoInicialDoctores {
+    width: 90%;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .PresentacionDoctores {
+    width: 90%;
+    height: max-content;
+    background-color: #f8f8f8;
+    /* color: rgb(47, 47, 47); */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: static;
+    padding: 15px;
+    padding-top: 30px;
+    box-sizing: border-box;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(100, 120, 150, 0.15);
+    transition: transform 0.3s ease;
+    margin-bottom: 25px;
+  }
+
+  .PresentacionDoctores p {
+    font-size: 1.1rem;
+  }
+
+  .divImagenDePresentacion {
+    width: 91%;
+    height: 310px;
+  }
+
+  .PresentacionDoctores h2 {
+    text-align: center;
+  }
+
+  .buttonEnlace {
+    margin: auto;
+  }
+
+  .btn-logout {
+    font-size: 1.8rem;
+    color: #009475 !important;
+  }
+
+  .btn-logout:hover {
+    color: #11ddb1 !important;
+  }
+
+  /* -------------------------------------------------detalles Medicos ---------------------------------------------------- */
+
+  .seccionCentralDoctores {
+    width: 90%;
+  }
+
+  .areaDeBuscador {
+    width: 100%;
+  }
+
+  .cajaSelectFilter {
+    display: flex;
+    flex-direction: column;
+    width: 45%;
+    position: relative;
+  }
+
+  .cajaSelectFilter select {
+    width: 98%;
+    font-size: 0.7rem;
+    left: 25px;
+  }
+
+  .cajaTextoBusquea input[type="text"] {
+    width: 65%;
+    height: 35px;
+    background-color: rgb(246, 246, 246);
+    border: none;
+    border-radius: 9px;
+    color: rgb(39, 39, 39);
+    padding: 1px;
+    margin-right: 1px;
+  }
+
+  .etiqueta-sort {
+    margin-left: 1px;
+  }
+
+  .InfoEspecialidad {
+    width: 98%;
+  }
+
+  .apartadoImg {
+    display: none;
+  }
+
+  .apartadoInformacion {
+    width: 90%;
+  }
+
+  /* --------------------------------------Consultas  */
+
+  .cuadroFormDatosConsultas form {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+
+  .cajaFormConsulta {
+    width: 90%;
+  }
+
+  .divInternoFormConsultas {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .campoSelectEspecialidades {
+    width: 100%;
+    margin-bottom: 0px;
+    height: fit-content;
+  }
+  .EspacioEspMed {
+    width: 95%;
+    min-height: 80px;
+  }
+
+  .campoSelectEspecialidades {
+    min-height: 80%;
+  }
+
+  .espacioCalendarioHora {
+    width: 100%;
+  }
+
+  /* Historial de Consultas */
+
+  .cajaWithRegistros {
+    width: 95%;
+    background-color: transparent;
+  }
+
+  .cajaWithRegistros h2 {
+    color: #0a735b;
+  }
+
+  .divConsultasPaciente {
+    width: 100%;
+  }
+
+  .celda-nombre {
+    white-space: nowrap; /* Evita que el texto salte de línea */
+    overflow: hidden; /* Esconde lo que sobra */
+    text-overflow: ellipsis; /* Agrega los "..." */
+    max-width: 120px; /* Ajusta este ancho según tu diseño */
+  }
 }

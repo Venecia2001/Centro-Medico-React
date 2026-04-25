@@ -108,11 +108,11 @@ function CitasEspecificas() {
 
   return (
     <div className="divCentralCitasEspecificas">
-      <h2>Citas Registradas</h2>
+      <h2 className="tituloCentrado">Citas Registradas</h2>
       <table className="tableUser">
         <thead>
           <tr>
-            <th>N de cita</th>
+            <th>№</th>
             <th>Cedula Paciente</th>
             <th>Nombre de Paciente</th>
             <th>CedulaMedico</th>
@@ -141,22 +141,24 @@ function CitasEspecificas() {
                 <td>{cita.terminos}</td>
                 <td>{cita.estado}</td>
                 <td>
-                  <button
+                  <span
+                    class="material-symbols-outlined icons__cancel"
                     onClick={() =>
                       actualizarCita(cita.id_consulta, "cancelado")
                     }
                   >
-                    Cancelar
-                  </button>
+                    cancel
+                  </span>
                 </td>
                 <td>
-                  <button
+                  <span
+                    class="material-symbols-outlined icons__check"
                     onClick={() =>
                       actualizarCita(cita.id_consulta, "realizada")
                     }
                   >
-                    Realizada
-                  </button>
+                    check_circle
+                  </span>
                 </td>
               </tr>
             ))}

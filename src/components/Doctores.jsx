@@ -3,6 +3,9 @@ import responseDoctor from "../mocks/result_doctoes.json";
 import noResponseDoctor from "../mocks/no_result.json";
 import { Link } from "react-router-dom";
 import { useEspecialidades } from "./administrador-medico/hookUse/useEspecialidades";
+import { useNavigate } from "react-router-dom";
+import AuthModal from "./AuthModal";
+import { useAuth } from "../context/controlSesiones";
 
 function useFetchMedicos() {
   const [medicos, setMedicos] = useState([]);
@@ -71,8 +74,22 @@ function Doctores() {
   const [sort, setSort] = useState(false);
   const [especialidadId, setEspecialidadId] = useState("");
   const { especialidades } = useEspecialidades();
+  const navigate = useNavigate();
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { user } = useAuth();
 
-  console.log("estas son las especialidades", especialidades);
+  const handleAgendaClick = (medico) => {
+    if (user) {
+      // Extraemos los datos del objeto que recibimos por parámetro
+      const { id_especialidad, id_usuario } = medico;
+
+      // Navegamos usando los datos capturados
+      navigate(`/consultas/${id_especialidad}/${id_usuario}`);
+    } else {
+      // Si no hay usuario, abrimos el modal
+      setIsModalOpen(true);
+    }
+  };
 
   const EspecialidadFiltro = (e) => {
     const idBusqueda = Number(e);
@@ -187,18 +204,31 @@ function Doctores() {
                   {medico.nombre} {medico.apellido}{" "}
                 </h3>
                 <h4>{medico.especialidad}</h4>
-
+                {/* 
                 <Link
                   to={`/consultas/${medico.id_especialidad}/${medico.id_usuario}`}
                   className="btnLinkConsultas"
                 >
                   Agendar Consulta
-                </Link>
+                </Link> */}
+                <button
+                  onClick={() => handleAgendaClick(medico)}
+                  className="btnLinkConsultas"
+                >
+                  Agendar Consulta
+                </button>
               </div>
             </div>
           ))}
         </div>
       </section>
+
+      <AuthModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        onLogin={() => navigate("/inicioSesion")}
+        onRegister={() => navigate("/registros")}
+      />
     </div>
   );
 }

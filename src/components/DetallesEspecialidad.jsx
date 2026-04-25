@@ -4,12 +4,14 @@ import responseEspecialidades from "../mocks/result_especialidades.json";
 import noResponseEsp from "../mocks/no_result_esp.json";
 import { useEspecialidades } from "./administrador-medico/hookUse/useEspecialidades";
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/controlSesiones";
 
 function DetallesEspecialidad() {
   // const listEsp = responseEspecialidades.diccionario_especialidades;
   // const {especialidad} = useEspecialidades()
   const { especialidad } = useParams(); // Este es el nombre que viene de la URL
   const { especialidades } = useEspecialidades(); // Traes la lista de la DB
+  const {user} = useAuth()
 
   const especialidadEncontrada = especialidades.find(
     (esp) => esp.nombre === especialidad,
@@ -43,12 +45,20 @@ function DetallesEspecialidad() {
             Costo:{" "}
             <strong className="precio">${especialidadEncontrada.costo}</strong>
           </h3>
+          {
+            user ? (
           <Link
             to={`/consultas/${especialidadEncontrada.id_especialidad}`}
             className="botonConsultasConDatos"
           >
             Agendar Consulta
           </Link>
+            ):(
+              <p></p>
+            )
+
+          }
+         
         </div>
         <div className="apartadoImg">
           <img

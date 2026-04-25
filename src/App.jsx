@@ -24,6 +24,7 @@ import CitasEspecificas from "./components/medicos/CitasEspecificas";
 import Horarios_Medicos from "./components/medicos/Horarios_Medicos";
 import Footer from "./components/Footer";
 import IntroduccionDoctores from "./components/IntroduccionDoctores";
+import HistorialConsultas from "./components/HistorialConsultas";
 
 function App() {
   const { user } = useAuth();
@@ -65,6 +66,14 @@ function App() {
           element={
             <>
               <EsperaEntretenimiento />
+            </>
+          }
+        />
+        <Route
+          path="/historial"
+          element={
+            <>
+              <HistorialConsultas />
             </>
           }
         />

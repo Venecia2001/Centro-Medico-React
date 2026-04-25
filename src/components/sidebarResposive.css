@@ -1,0 +1,138 @@
+.espacioSidebar {
+  width: 40%;
+  min-height: 45vh;
+}
+
+.espacioSidebar {
+  width: 255px;
+  transition: width 0.3s ease;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 100%;
+  flex-grow: 1;
+  min-height: 100vh;
+  border-radius: 10px;
+  background-color: rgb(217, 237, 255);
+  z-index: 40;
+  padding: 2rem 1rem;
+}
+
+.sidebar__list {
+  list-style: none;
+  padding: 0;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.sidebar__list a {
+  text-decoration: none;
+}
+
+.sidebar__element--collapsed {
+  /* Centra el icono horizontalmente */
+  justify-content: center;
+
+  /* Opcional: quitamos el padding lateral para que no empuje al icono */
+  padding: 0.8rem 0;
+
+  /* Quitamos el gap porque ya no hay texto al lado */
+  gap: 0;
+}
+
+.sidebar__element {
+  padding: 0.8rem 1.3rem;
+  border-radius: 9px;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 40px 1fr;
+  color: rgb(41, 41, 41);
+}
+
+.sidebar__element:not(.logoYnombre):hover {
+  background-color: #d4f6ff; /* O el color que estés usando */
+  cursor: pointer;
+}
+
+.sidebar__icons {
+  color: rgb(57, 177, 145);
+}
+
+.sidebar__icon--logo {
+  max-width: 130px;
+}
+
+.logoYnombre {
+  display: flex;
+}
+
+/* Ancho cuando está cerrada */
+.espacioSidebar.collapsed {
+  width: 80px;
+}
+
+/* Botón de flecha */
+.sidebar__toggle {
+  position: absolute;
+  right: -15px; /* Lo saca un poco de la barra */
+  top: 20px;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  color: black;
+}
+
+.sidebar__toggle span {
+  color: black;
+}
+
+/* Ocultar elementos suavemente */
+.sidebar__hide {
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.icons__cancel {
+  color: rgba(255, 0, 0, 0.467);
+}
+
+.icon__edit {
+  color: rgb(192, 192, 10);
+}
+
+.icon__edit:hover {
+  color: rgb(212, 212, 13);
+}
+
+.icons__delete {
+  color: rgba(255, 0, 0, 0.467);
+}
+
+.icons__delete:hover {
+  color: rgba(223, 17, 17, 0.467);
+}
+
+.butonAgregar {
+  width: 135px;
+  height: 45px;
+  border: none;
+  border-radius: 9px;
+  background-color: #93ffb9;
+  font-weight: 700;
+  color: rgb(35, 35, 35);
+}
+
+.butonAgregar:hover {
+  background-color: #b9ffd2;
+}

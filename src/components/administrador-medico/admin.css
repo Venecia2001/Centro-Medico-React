@@ -8,17 +8,9 @@ body {
   background-color: #f4f6f9;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 250px;
-  background-color: #1e293b;
-  color: white;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-}
+/* Sidebar
 
-/* Logo */
+
 .sidebar-logo {
   margin-bottom: 30px;
   font-size: 20px;
@@ -26,14 +18,12 @@ body {
   text-align: center;
 }
 
-/* Navegación */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Links */
 .sidebar-link {
   padding: 10px 15px;
   border-radius: 6px;
@@ -47,38 +37,41 @@ body {
   color: white;
 }
 
-/* Activo */
 .sidebar-link.active {
   background-color: #3b82f6;
   color: white;
 }
 
-/* Logout */
-.logout {
-  margin-top: auto;
-  background-color: #dc2626;
-  color: white;
-}
+
 
 .logout:hover {
   background-color: #b91c1c;
 }
 
-/* Contenido */
 .admin-content {
   flex: 1;
   padding: 30px;
 }
 
+*/
+
 .admin-body {
   width: 90%;
+  min-height: 100vh;
   display: flex;
+}
+
+.logout {
+  margin-top: auto;
+  background-color: #dc2626;
+  color: white;
+  border: none;
 }
 
 .mainCentralContenido {
   margin: auto;
   width: 100%;
-  background-color: rgba(216, 216, 216, 0.142);
+  /* background-color: rgba(216, 216, 216, 0.142); */
   margin-left: 65px;
 }
 
@@ -158,6 +151,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  margin: auto;
 }
 
 .dialogRegistro {
@@ -168,7 +162,7 @@ body {
   width: 35%;
   min-height: 400px;
   padding: 12px;
-  background-color: #0a648ff4;
+  background-color: #0a758ff4;
   border: none;
   border-radius: 9px;
   color: white;
@@ -188,6 +182,10 @@ body {
   width: 95%;
   margin: auto;
   position: relative;
+}
+
+.dialogRegistro h2 {
+  text-align: center;
 }
 
 .dialogRegistro form {
@@ -247,6 +245,7 @@ input::placeholder {
   font-size: 14px;
   margin: auto;
   margin-top: 25px;
+  margin-bottom: 25px;
 }
 
 .tableUserEspecialidad thead {
@@ -285,4 +284,181 @@ input::placeholder {
 
 .tableUserEspecialidad tfoot td {
   padding: 10px;
+}
+
+.dialogEdicion {
+  border: none;
+  border-radius: 12px;
+  padding: 2rem;
+  width: 400px;
+  max-width: 90%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+  /* Centrado en pantalla si no usas librerías externas */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Título del módulo */
+.dialogEdicion h2 {
+  color: #2c3e50;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+/* Estructura del formulario */
+.dialogEdicion form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* Espaciado entre inputs */
+}
+
+/* Estilos comunes para inputs y select */
+.dialogEdicion input,
+.dialogEdicion select {
+  padding: 10px 12px;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.dialogEdicion input:focus,
+.dialogEdicion select:focus {
+  border-color: #3498db; /* Azul médico */
+  box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
+}
+
+/* Mensajes de error */
+.dialogEdicion p {
+  color: #e74c3c;
+  font-size: 12px;
+  margin: -8px 0 5px 5px;
+  font-weight: 500;
+}
+
+.dialogEdicion .enviar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.dialogEdicion .enviar:hover {
+  background-color: #219150;
+}
+
+/* Botón de Cerrar */
+.dialogEdicion button[type="button"] {
+  background-color: transparent;
+  color: #7f8c8d;
+  border: none;
+  width: 100%;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 13px;
+  text-decoration: underline;
+}
+
+.dialogEdicion button[type="button"]:hover {
+  color: #c0392b;
+}
+
+.titulosPrincipales {
+  font-size: 3rem;
+  text-align: center;
+  color: #323232;
+}
+
+.CuadroInternoDialogEdit .enviar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.CuadroInternoDialogEdit h2 {
+  text-align: center;
+}
+
+.CuadroInternoDialogEdit select {
+  margin-top: 12px;
+  margin-bottom: 12px;
+  background-color: whitesmoke;
+  color: rgb(42, 42, 42);
+  height: 35px;
+  border-radius: 9px;
+  width: 75%;
+}
+
+.btnCancelDialogEdit {
+  color: rgb(198, 46, 0);
+  font-size: 1.2rem;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: transparent;
+  border: none;
+  font-weight: 700;
+}
+
+.btnCancelDialogEdit:hover {
+  color: #e14736;
+}
+
+.botonAgregarEsp {
+  background-color: #16ad55;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+  position: relative;
+  left: 120px;
+}
+
+.botonAgregarEsp:hover {
+  background-color: #1bda6a;
+}
+
+.enviar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s;
+}
+
+.enviar:hover {
+  background-color: #17c45f;
+}
+
+.mainCentralContenido h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  color: #323232;
 }

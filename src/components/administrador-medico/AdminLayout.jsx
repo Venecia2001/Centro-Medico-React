@@ -1,12 +1,12 @@
 import { Outlet } from "react-router-dom";
 import "./admin.css";
-import Sidebar from "./Sidebar";
+import SidebarResponsive from "../SidebarResponsive";
 
 function AdminLayout() {
   return (
     <div className="admin-container">
       <div className="admin-body">
-        <Sidebar />
+        <SidebarResponsive />
 
         <main className="mainCentralContenido">
           <Outlet />

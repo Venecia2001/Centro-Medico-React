@@ -83,7 +83,7 @@ function FormImagen({ idUsuario, onFotoActualizada }) {
           <p style={{ color: "red" }}>{errors.foto_perfil.message}</p>
         )}
 
-        <button type="submit" disabled={cargando}>
+        <button type="submit" disabled={cargando} className="btnCargarNewFoto">
           {cargando ? "Subiendo..." : "Subir Foto"}
         </button>
       </form>

@@ -76,7 +76,7 @@ function PanelMedicos() {
 
   return (
     <div className="className">
-      <h1>Medicos Registrados</h1>
+      <h1 className="titulosPrincipales">Medicos Registrados</h1>
       <table className="tableUser">
         <thead>
           <tr>
@@ -102,12 +102,20 @@ function PanelMedicos() {
               <td>{med.telefono}</td>
               <td>{med.nombreEsp}</td>
               <td>
-                <button onClick={() => handleEditMed(med)}>Editar</button>
+                <span
+                  onClick={() => handleEditMed(med)}
+                  class="material-symbols-outlined icon__edit"
+                >
+                  edit
+                </span>
               </td>
               <td>
-                <button onClick={() => handleDelete(med.id_usuario)}>
-                  Eliminar
-                </button>
+                <span
+                  onClick={() => handleDelete(med.id_usuario)}
+                  class="material-symbols-outlined icons__delete"
+                >
+                  delete
+                </span>
               </td>
             </tr>
           ))}
@@ -117,7 +125,9 @@ function PanelMedicos() {
             <td>Total </td>
             <td>{medicos.length}</td>
             <td>
-              <button onClick={hadleOpenFormRegister}>Agregar Medico</button>
+              <button className="butonAgregar" onClick={hadleOpenFormRegister}>
+                Agregar Medico
+              </button>
             </td>
           </tr>
         </tfoot>

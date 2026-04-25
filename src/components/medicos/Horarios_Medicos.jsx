@@ -121,6 +121,7 @@ export default function Horarios_Medicos() {
             <select
               name=""
               id=""
+              className="selectDia"
               {...register("selectDias", {
                 required: "Debe seleccionar un día",
                 validate: (value) => value !== "" || "Selección obligatoria",
@@ -139,11 +140,19 @@ export default function Horarios_Medicos() {
             {errors.selectDias && <p>{errors.selectDias.message}</p>}
 
             <label htmlFor="">Hora Inicio</label>
-            <input type="time" {...register("horaInico")} />
+            <input
+              className="inputHoras"
+              type="time"
+              {...register("horaInico")}
+            />
             <label htmlFor="">Hora Cese</label>
-            <input type="time" {...register("horaCese")} />
+            <input
+              className="inputHoras"
+              type="time"
+              {...register("horaCese")}
+            />
 
-            <input type="submit" value={"Registrar"} />
+            <input type="submit" value={"Registrar"} className="enviar" />
           </form>
         </div>
 
@@ -168,16 +177,20 @@ export default function Horarios_Medicos() {
                     <td>{horario.hora_cese}</td>
                     <td>{horario.estatus}</td>
                     <td>
-                      <button onClick={() => editHorario(horario)}>
-                        Editar
-                      </button>
+                      <span
+                        onClick={() => editHorario(horario)}
+                        class="material-symbols-outlined icon__edit"
+                      >
+                        edit
+                      </span>
                     </td>
                     <td>
-                      <button
+                      <span
                         onClick={() => eliminarHorario(horario.horario_id)}
+                        class="material-symbols-outlined icons__delete"
                       >
-                        Eliminar
-                      </button>
+                        delete
+                      </span>
                     </td>
                   </tr>
                 ))}

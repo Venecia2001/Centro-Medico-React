@@ -8,62 +8,6 @@ body {
   background-color: #f4f6f9;
 }
 
-/* Sidebar */
-.sidebar {
-  width: 250px;
-  background-color: #1e293b;
-  color: white;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Logo */
-.sidebar-logo {
-  margin-bottom: 30px;
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
-}
-
-/* Navegación */
-.sidebar-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-/* Links */
-.sidebar-link {
-  padding: 10px 15px;
-  border-radius: 6px;
-  text-decoration: none;
-  color: #cbd5e1;
-  transition: 0.2s ease;
-}
-
-.sidebar-link:hover {
-  background-color: #334155;
-  color: white;
-}
-
-/* Activo */
-.sidebar-link.active {
-  background-color: #3b82f6;
-  color: white;
-}
-
-/* Logout */
-.logout {
-  margin-top: auto;
-  background-color: #dc2626;
-  color: white;
-}
-
-.logout:hover {
-  background-color: #b91c1c;
-}
-
 /* Contenido */
 .admin-content {
   flex: 1;
@@ -86,18 +30,24 @@ body {
 
 .divCentralDinamico {
   width: 100%;
-  background-color: #93bdf7a4;
+
   margin-left: 25px;
 }
 
 .divCentralDatosMedico {
   width: 100%;
-  min-height: 90vh;
+  min-height: 65vh;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 5px;
   padding: 5px;
+}
+
+.divCentralDatosMedico h2 {
+  font-size: 2rem;
+  color: rgb(30, 30, 30);
+  margin-bottom: 20px;
 }
 
 .Datos {
@@ -189,18 +139,25 @@ input::placeholder {
   width: 90%;
   min-height: 190px;
   margin-bottom: 10px;
-  background-color: #44adc335;
-  border-radius: 7px;
+  background-color: #efefef;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .DatosPersonales {
   flex-direction: column;
   justify-content: center;
   /* align-items: center; */
-  background-color: #44adc335;
+  background-color: #efefef;
   padding: 2px;
-  border-radius: 7px;
+  border-radius: 16px;
   border: none;
+  color: #4f4f4f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.DatosPersonales h2 {
+  color: teal;
 }
 
 .divCargarFoto {
@@ -214,9 +171,10 @@ input::placeholder {
   flex-direction: column;
   justify-content: center;
   /* align-items: center; */
-  background-color: #44adc335;
+  background-color: #efefef;
   padding: 2px;
-  border-radius: 7px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .espacioFormImagen input,
@@ -231,9 +189,10 @@ input::placeholder {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #44adc335;
+  background-color: #efefef;
   padding: 2px;
-  border-radius: 7px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .contenedor_subir_foto form {
@@ -257,7 +216,7 @@ input::placeholder {
 .PanelRegistroHorarios {
   width: 80%;
   min-height: 100px;
-  background-color: #00214feb;
+  background-color: #11bca2eb;
   color: white;
   display: flex;
   align-items: center;
@@ -270,7 +229,38 @@ input::placeholder {
   width: 95%;
   margin: auto;
   display: flex;
+  align-items: center;
   justify-content: space-between;
+}
+
+.selectDia {
+  background-color: #e1e1e1;
+  border-radius: 9px;
+  border: none;
+  color: rgb(49, 49, 49);
+  height: 35px;
+  width: 20%;
+}
+
+.inputHoras {
+  background-color: #e1e1e1;
+  border-radius: 9px;
+  border: none;
+  color: rgb(49, 49, 49);
+  height: 35px;
+  width: 10%;
+}
+
+.enviar {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+
+  transition: background 0.3s;
 }
 
 .PanelPrincipalHorarios {
@@ -279,6 +269,47 @@ input::placeholder {
 }
 
 .tituloPrincipalHorario {
-  font-size: 32px;
+  font-size: 2.2rem;
   text-align: center;
+  color: teal;
+}
+
+.divCentralDatosMedico h3 {
+  color: teal;
+}
+
+.btnCargarNewFoto {
+  width: 80%;
+  height: 35px;
+  background-color: teal;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.btnCargarNewFoto:hover {
+  background-color: rgb(4, 157, 157);
+}
+
+.icons__cancel {
+  color: #b91c1c;
+}
+
+.icons__cancel:hover {
+  color: #ff0707;
+}
+
+.icons__check {
+  color: #1dca11b6;
+}
+
+.icons__check:hover {
+  color: #2dff5b;
+}
+
+.tituloCentrado {
+  text-align: center;
+  font-size: 2.3rem;
+  color: teal;
 }

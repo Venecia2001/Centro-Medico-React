@@ -196,8 +196,12 @@ function DialogEditMed({ medico, closeDialog, refreshMedicos }) {
         </button>
       </form>
 
-      <button type="button" onClick={closeDialog}>
-        Cancelar
+      <button
+        type="button"
+        onClick={closeDialog}
+        className="btnCancelDialogEdit"
+      >
+        X
       </button>
     </div>
   );

@@ -1,12 +1,12 @@
 import { Outlet } from "react-router-dom";
 import "./medicosRol.css";
-import SidebarMedico from "./SidebarMedico";
+import SidebarResponsive from "../SidebarResponsive";
 
 function MedicoLayout() {
   return (
     <div className="admin-container">
       <div className="admin-body">
-        <SidebarMedico />
+        <SidebarResponsive />
 
         <main className="divCentralDinamico">
           <Outlet />

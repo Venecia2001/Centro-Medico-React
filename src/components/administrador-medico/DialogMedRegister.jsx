@@ -13,7 +13,9 @@ function useEspecialidades() {
       );
 
       const result = await response.json();
-      setEspecialidades(result);
+      if (result.success) {
+        setEspecialidades(result.data);
+      }
     };
 
     getEspecialidades();
@@ -22,7 +24,11 @@ function useEspecialidades() {
   return { especialidades };
 }
 
-function DialogMedRegister({ closeDialogResg, refreshMedicos }) {
+function DialogMedRegister({
+  closeDialogResg,
+  refreshMedicos,
+  setNotificacion,
+}) {
   const { especialidades } = useEspecialidades();
 
   console.log("esto se monta solo cuando se abre?", especialidades);
@@ -33,26 +39,45 @@ function DialogMedRegister({ closeDialogResg, refreshMedicos }) {
     reset,
     watch,
     formState: { errors },
-  } = useForm();
+  } = useForm({
+    defaultValues: {
+      rolMedico: 3,
+    },
+  });
+
+  const mostrarNotificacion = (tipo, texto) => {
+    setNotificacion({ tipo, texto });
+    setTimeout(() => {
+      setNotificacion(null);
+    }, 4000); // Desaparece a los 4 segundos
+  };
 
   const enviarRegistro = async (data) => {
-    const peticion = await fetch(
-      "http://localhost/pruebaServidor/resgistroMed.php",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
+    try {
+      const peticion = await fetch(
+        "http://localhost/pruebaServidor/resgistroMed.php",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
         },
-        body: JSON.stringify(data),
-      },
-    );
+      );
 
-    const respuesta = await peticion.json();
+      const respuesta = await peticion.json();
 
-    if (respuesta.success) {
-      console.log(respuesta);
+      if (!peticion.ok || !respuesta.success) {
+        mostrarNotificacion(
+          "error",
+          respuesta.message || "Error al registrar el médico.",
+        );
+        return;
+      }
+
       refreshMedicos();
       closeDialogResg();
+      mostrarNotificacion("exito", "Médico registrado con éxito.");
+    } catch (error) {
+      mostrarNotificacion("error", "No se pudo conectar con el servidor.");
     }
   };
 
@@ -64,6 +89,12 @@ function DialogMedRegister({ closeDialogResg, refreshMedicos }) {
         className="formRegistroUser"
       >
         <h2>Registrate</h2>
+
+        <input
+          type="hidden"
+          defaultValue={3}
+          {...register("rolMedico", { valueAsNumber: true })}
+        />
 
         <input
           placeholder="Cédula"

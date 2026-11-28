@@ -21,7 +21,9 @@ function useFetchMedicos({ userId, reloadMedicos, fotoUrl }) {
       );
 
       const resposive = await resultMedico.json();
-      setMedico(resposive);
+      if (resposive.success) {
+        setMedico(resposive.medico);
+      }
     };
 
     getMedicosBd();

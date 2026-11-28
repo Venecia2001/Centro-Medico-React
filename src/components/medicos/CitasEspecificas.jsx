@@ -18,7 +18,9 @@ function useCitasEspecificas({ user, reflest }) {
       );
 
       const respuestaPeticion = await peticionCitas.json();
-      setCitasMedico(respuestaPeticion);
+      if (respuestaPeticion.success) {
+        setCitasMedico(respuestaPeticion.consultas);
+      }
     };
 
     getCitasEspecificas();
@@ -31,7 +33,6 @@ function CitasEspecificas() {
   const { user } = useAuth();
   const [reflest, setReflest] = useState(false);
   const { citasMedico } = useCitasEspecificas({ user, reflest });
-  console.log("Esto Es la cita", citasMedico);
 
   // const handleStatus = async (id_cita) => {
   //   try {

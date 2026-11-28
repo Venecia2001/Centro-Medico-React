@@ -11,7 +11,7 @@ export function SesionProvider({ children }) {
   });
 
   const login = (userData) => {
-    setUser(userData); // Guardamos el usuario del JSON
+    setUser(userData);
     console.log("esto es lo que recibo y debo guardar en lS", userData);
     localStorage.setItem("userData", JSON.stringify(userData));
   };

@@ -20,7 +20,9 @@ function useGetHorarios({ user, reflest }) {
       );
 
       const resultadoConsulta = await consulta.json();
-      setListHorarios(resultadoConsulta);
+      if (resultadoConsulta.success) {
+        setListHorarios(resultadoConsulta.horarios);
+      }
     };
 
     getHorarios();
@@ -32,9 +34,28 @@ function useGetHorarios({ user, reflest }) {
 export default function Horarios_Medicos() {
   const { user } = useAuth();
   const [reflest, setReflestHorarios] = useState(false);
+  const [mensajeDeServidor, setMensajeDeServidor] = useState("");
   const { listHorarios } = useGetHorarios({ user, reflest });
   const [horarioSelect, setHorarioSelect] = useState(null);
   const [dialogHorario, setDialogHorario] = useState(false);
+
+  const [mensajeEdit, setMensajeEdit] = useState("");
+
+  useEffect(() => {
+    // Si no hay mensaje, no hacemos nada
+    if (!mensajeEdit) return;
+
+    // Creamos el temporizador (ej: 3000 ms = 3 segundos)
+    const timer = setTimeout(() => {
+      setMensajeEdit(""); // Limpia el estado
+    }, 3000);
+
+    // Función de limpieza: evita errores si el componente se desmonta
+    // o si llega un mensaje nuevo antes de que termine el anterior
+    return () => clearTimeout(timer);
+  }, [mensajeEdit]); // Se ejecuta cada vez que cambia mensajeEdit
+
+  console.log("Mensaje que llega del servidor", mensajeEdit);
 
   const {
     register,
@@ -63,7 +84,20 @@ export default function Horarios_Medicos() {
       const result = await response.json();
       if (result.success) {
         console.log("no pienses negativo y sigue trabajando");
+        setMensajeEdit(result.message);
         setReflestHorarios((prev) => !prev);
+        console.log(
+          "este es el mensaje que llega del servidor",
+          result.message,
+        );
+      }
+      if (!result.success) {
+        console.log("no pienses negativo y sigue trabajando");
+        setMensajeEdit(result.message);
+        console.log(
+          "este es el mensaje que llega del servidor",
+          result.message,
+        );
       }
     } catch (error) {
       console.error("Error al enviar datos:", error);
@@ -105,7 +139,11 @@ export default function Horarios_Medicos() {
 
     const result = await peticionEliminar.json();
     if (result.success) {
-      console.log("trabaja y suigue haiendolo");
+      setMensajeEdit(result.message);
+      setReflestHorarios((prev) => !prev);
+    }
+    if (!result.success) {
+      setMensajeEdit(result.message);
       setReflestHorarios((prev) => !prev);
     }
   };
@@ -143,7 +181,7 @@ export default function Horarios_Medicos() {
             <input
               className="inputHoras"
               type="time"
-              {...register("horaInico")}
+              {...register("horaInicio")}
             />
             <label htmlFor="">Hora Cese</label>
             <input
@@ -196,6 +234,7 @@ export default function Horarios_Medicos() {
                 ))}
             </tbody>
           </table>
+          {mensajeEdit && <p className="mensajeServidor">{mensajeEdit}</p>}
         </div>
       </div>
 
@@ -205,6 +244,7 @@ export default function Horarios_Medicos() {
             horarios={horarioSelect}
             closeDialog={() => setDialogHorario(false)}
             refresHorarios={() => setReflestHorarios((prev) => !prev)}
+            setMensajeEdit={setMensajeEdit}
           />
         ) : (
           <p>Cargando datos del horario...</p>

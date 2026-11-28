@@ -9,11 +9,11 @@ function useFetchEsp() {
   const [especialidades, setEspecialidades] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost/pruebaServidor/especialidades.php")
+    fetch("http://localhost/pruebaServidor/especialidadesConMedicos.php")
       .then((res) => res.json())
       .then((data) => {
-        setEspecialidades(data);
-        console.log(data);
+        setEspecialidades(data.data);
+        console.log(data.data);
       });
   }, []);
 
@@ -68,7 +68,11 @@ function useHorarioDeMedico({ medicoSelectForm }) {
         },
       );
       const resutHorarios = await peticionHorarios.json();
-      setHorarioEspecifico(resutHorarios);
+      if (resutHorarios.success) {
+        setHorarioEspecifico(resutHorarios.horarios);
+      } else {
+        console.error("Error al obtener horarios:", resutHorarios.message);
+      }
     };
 
     getHorarios();
@@ -82,8 +86,6 @@ function ModuloConsultas() {
   const [tipoMensaje, setTipoMensaje] = useState(null);
   const [horaSeleccionadaDispinible, setHoraSeleccionadaDispinible] =
     useState(false);
-
-  console.log("esta disponible o no", horaSeleccionadaDispinible);
 
   const { especialidades } = useFetchEsp();
   const { user } = useAuth();
@@ -218,7 +220,7 @@ function ModuloConsultas() {
   const enviar = async (data) => {
     try {
       const response = await fetch(
-        "http://localhost/pruebaServidor/servidor.php",
+        "http://localhost/pruebaServidor/registroConsultas.php",
         {
           method: "POST",
           headers: {

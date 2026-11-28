@@ -462,3 +462,13 @@ input::placeholder {
   font-size: 2rem;
   color: #323232;
 }
+
+.alert-success {
+  color: #2b2b2b;
+}
+
+.alerta {
+  color: #2b2b2b;
+  text-align: center;
+  margin-top: 20px;
+}

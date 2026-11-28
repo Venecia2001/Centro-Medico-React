@@ -25,7 +25,10 @@ function useConsultasUser(estadoConsulta) {
         if (!peticion.ok) throw new Error("Error en la respuesta del servidor");
 
         const resultConsulta = await peticion.json();
-        setConsultasUser(resultConsulta);
+
+        if (resultConsulta.success) {
+          setConsultasUser(resultConsulta.consultas);
+        }
       } catch (error) {
         console.error("Error al obtener consultas:", error);
       }

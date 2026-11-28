@@ -14,11 +14,10 @@ function useFetchMedicos({ reloadMedicos }) {
       );
 
       const resposive = await resultMedico.json();
-      setMedicos(resposive);
+      setMedicos(resposive.data);
     };
 
     getMedicosBd();
-    console.log(medicos);
   }, [reloadMedicos]);
 
   return { medicos };
@@ -30,10 +29,9 @@ function PanelMedicos() {
   const [medicoSelectEdit, setMedicoSelectEdit] = useState(null);
   const [openDialog, setOpenDialog] = useState(false);
   const [openDialogRegistro, setOpenDialogRegistro] = useState(false);
+  const [notificacion, setNotificacion] = useState(null);
 
   const navigate = useNavigate();
-
-  console.log(medicos);
 
   const handleEditMed = (medico) => {
     console.log("medico para editar", medicoSelectEdit);
@@ -61,13 +59,14 @@ function PanelMedicos() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ cedula: idUser }), // ✅ enviar como objeto
+          body: JSON.stringify({ idUser: idUser }), // ✅ enviar como objeto
         },
       );
 
       const result = await response.json();
       if (result.success) {
         navigate("/administrador/medicos");
+        setReloadMedicos((prev) => !prev);
       }
     } catch (error) {
       console.error("Error al enviar datos:", error);
@@ -133,11 +132,18 @@ function PanelMedicos() {
         </tfoot>
       </table>
 
+      {notificacion && (
+        <div className={`alerta alerta-${notificacion.tipo}`}>
+          <span>{notificacion.texto}</span>
+        </div>
+      )}
+
       <dialog className="dialogRegistro" open={openDialog}>
         <DialogEditMed
           medico={medicoSelectEdit}
           closeDialog={() => setOpenDialog(false)}
           refreshMedicos={() => setReloadMedicos((prev) => !prev)}
+          setNotificacion={setNotificacion}
         />
       </dialog>
 
@@ -145,6 +151,7 @@ function PanelMedicos() {
         <DialogMedRegister
           closeDialogResg={() => setOpenDialogRegistro(false)}
           refreshMedicos={() => setReloadMedicos((prev) => !prev)}
+          setNotificacion={setNotificacion}
         />
       </dialog>
     </div>

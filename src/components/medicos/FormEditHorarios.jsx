@@ -1,7 +1,12 @@
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
-function FormEditHorarios({ horarios, closeDialog, refresHorarios }) {
+function FormEditHorarios({
+  horarios,
+  closeDialog,
+  refresHorarios,
+  setMensajeEdit,
+}) {
   const {
     register,
     handleSubmit,
@@ -39,8 +44,13 @@ function FormEditHorarios({ horarios, closeDialog, refresHorarios }) {
 
       const result = await response.json();
       if (result.success) {
-        console.log("se edito de forma correcta");
         refresHorarios();
+        console.log("Horario editado con éxito", result.message);
+        setMensajeEdit(result.message);
+        closeDialog();
+      } else if (result.success === false) {
+        console.error("Error al editar horario:", result.message);
+        setMensajeEdit(result.message);
         closeDialog();
       }
     } catch (error) {

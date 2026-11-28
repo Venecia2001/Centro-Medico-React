@@ -10,7 +10,7 @@ export function useEspecialidades() {
           "http://localhost/pruebaServidor/especialidades.php",
         );
         const result = await response.json();
-        setEspecialidades(result);
+        setEspecialidades(result.data);
       } catch (error) {
         console.error("Error cargando especialidades:", error);
       }

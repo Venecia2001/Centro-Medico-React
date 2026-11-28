@@ -26,7 +26,11 @@ function useFectCitasMedicas({ refrest }) {
       );
 
       const result = await responsiveCitas.json();
-      setCitas(result);
+      if (result.success) {
+        setCitas(result.citas);
+      } else {
+        console.error("Error al obtener citas:", result.message);
+      }
     };
 
     getCitasOnline();
@@ -51,7 +55,7 @@ function GestionDeCitas() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ idCita: id_cita }), // ✅ enviar como objeto
+          body: JSON.stringify({ idCita: id_cita, nuevoEstado: "cancelado" }), // ✅ enviar como objeto
         },
       );
 

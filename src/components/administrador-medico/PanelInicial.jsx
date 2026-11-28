@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/controlSesiones";
 import { useNavigate } from "react-router-dom";
@@ -13,7 +13,9 @@ function useFetchPacientes({ tipoMensaje }) {
       );
 
       const result = await responsiveUser.json();
-      setUsuariosRegistrados(result);
+      if (result.success) {
+        setUsuariosRegistrados(result.data);
+      }
     };
 
     getUser();
@@ -35,10 +37,17 @@ function PanelInicial() {
 
   console.log(usuariosRegistrados);
 
-  // console.log(
-  //   "el paciente seleccionado para editar su contenido es",
-  //   usurioEspecifico,
-  // );
+  useEffect(() => {
+    // Si no hay mensaje, no hacemos nada
+    if (!mensaje) return;
+
+    // Creamos el temporizador (ej: 3000 ms = 3 segundos)
+    const timer = setTimeout(() => {
+      setMensaje(null); // Limpia el estado
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [mensaje]); // Se ejecuta cada vez que cambia mensaje
 
   const {
     register,
@@ -128,7 +137,7 @@ function PanelInicial() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ cedula: idUser }), // ✅ enviar como objeto
+          body: JSON.stringify({ idUsuario: idUser }), // ✅ enviar como objeto
         },
       );
 
@@ -161,7 +170,7 @@ function PanelInicial() {
       const result = await response.json();
       if (result.success) {
         setMensaje("✅ Usuario registrado correctamente");
-        setTipoMensaje("success"); // 👈 esto hace que el useEffect vuelva a cargar los usuarios
+        setTipoMensaje("success"); //  esto hace que el useEffect vuelva a cargar los usuarios
         setOpenDialogRegisto(false);
       }
     } catch (error) {

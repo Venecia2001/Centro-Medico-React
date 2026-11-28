@@ -8,8 +8,6 @@ function EspecialidadesMedicas() {
   const [openDialogEspEdit, setOpenDialogEspEdit] = useState(false);
   const [fotoPrevia, setFotoPrevia] = useState(null);
 
-  console.log("esto es lo que viene de Esp", especialidades);
-
   const {
     register,
     handleSubmit,

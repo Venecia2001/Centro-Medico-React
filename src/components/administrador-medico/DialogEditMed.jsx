@@ -4,8 +4,20 @@ import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
 import { useEspecialidades } from "./hookUse/useEspecialidades";
 
-function DialogEditMed({ medico, closeDialog, refreshMedicos }) {
+function DialogEditMed({
+  medico,
+  closeDialog,
+  refreshMedicos,
+  setNotificacion,
+}) {
   const { especialidades } = useEspecialidades();
+
+  const mostrarNotificacion = (tipo, texto) => {
+    setNotificacion({ tipo, texto });
+    setTimeout(() => {
+      setNotificacion(null);
+    }, 4000); // Desaparece a los 4 segundos
+  };
 
   const {
     register,
@@ -49,7 +61,14 @@ function DialogEditMed({ medico, closeDialog, refreshMedicos }) {
       const result = await response.json();
       if (result.success) {
         refreshMedicos();
+        mostrarNotificacion("exito", "Médico actualizado con éxito.");
         closeDialog();
+      }
+      if (!result.success) {
+        mostrarNotificacion(
+          "error",
+          respuesta.message || "Error al actualizar datos del médico.",
+        );
       }
     } catch (error) {
       console.error("Error al enviar datos:", error);

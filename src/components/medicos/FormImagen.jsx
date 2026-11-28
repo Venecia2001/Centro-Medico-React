@@ -9,9 +9,9 @@ function FormImagen({ idUsuario, onFotoActualizada }) {
     watch,
     formState: { errors },
   } = useForm();
+
   const [cargando, setCargando] = useState(false);
 
-  // Observar el campo de foto para mostrar una previsualización
   const fotoSeleccionada = watch("foto_perfil");
 
   const subirImagen = async (data) => {
@@ -27,7 +27,6 @@ function FormImagen({ idUsuario, onFotoActualizada }) {
         "http://localhost/pruebaServidor/subirFotoPerfil.php",
         {
           method: "POST",
-          // IMPORTANTE: No pongas Headers de Content-Type. El navegador lo hace solo.
           body: formData,
         },
       );
@@ -84,7 +83,7 @@ function FormImagen({ idUsuario, onFotoActualizada }) {
         )}
 
         <button type="submit" disabled={cargando} className="btnCargarNewFoto">
-          {cargando ? "Subiendo..." : "Subir Foto"}
+          {cargando ? "Subiendo..." : "Subir Foto de Perfil"}
         </button>
       </form>
     </div>

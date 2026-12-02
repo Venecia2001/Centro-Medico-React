@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function IntroduccionDoctores() {
   return (
-    <div className="divInicialDoctoes">
+    <div className="divInicialDoctoes hero-clinica patron-puntos">
       <div className="divCentradoInicialDoctores">
         <div
           className="divIntroEsp PresentacionDoctores"

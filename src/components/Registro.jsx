@@ -38,7 +38,7 @@ function Registro() {
   };
 
   return (
-    <div className="seccionForm">
+    <div className="seccionForm hero-clinica patron-puntos">
       <form
         action=""
         onSubmit={handleSubmit(enviar)}

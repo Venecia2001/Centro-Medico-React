@@ -245,10 +245,10 @@ function ModuloConsultas() {
   };
 
   return (
-    <div className="ModuloCitas">
+    <div className="ModuloCitas hero-clinica patron-puntos">
       <div className="cuadroFormDatosConsultas">
         <form action="" onSubmit={handleSubmit(enviar)}>
-          <h2>Datos de Consulta Medica</h2>
+          <h2 className="tituloPrincipalCitas">Datos de Consulta Médica</h2>
           <div className="cajaFormConsulta">
             <h3>
               Cita para : {user?.nombre} {user?.apellido}
@@ -299,7 +299,7 @@ function ModuloConsultas() {
                   {...register("medicoSelect")}
                   value={medicoSeleccionado || ""}
                 />
-                <ul>
+                <ul className="listaMedicos">
                   {medicos.map((medico) => (
                     <li
                       className={`listMedicoEsp ${
@@ -310,15 +310,20 @@ function ModuloConsultas() {
                         setValue("medicoSelect", medico.id_usuario);
                       }}
                     >
-                      <h3>
-                        {medico.nombre} {medico.apellido}
-                      </h3>
-                      <img
-                        src={`http://localhost/pruebaServidor/${medico.fotoPerfil}`}
-                        alt="foto"
-                        width={75}
-                        height={80}
-                      />
+                      <div className="divInfoMedico">
+                        <h3>
+                          {medico.nombre} {medico.apellido}
+                        </h3>
+                        <h3>{medico.especialidad}</h3>
+                      </div>
+                      <div className="divFotoMedico">
+                        <img
+                          src={`http://localhost/pruebaServidor/${medico.fotoPerfil}`}
+                          alt="foto"
+                          width={75}
+                          height={80}
+                        />
+                      </div>
                     </li>
                   ))}
                 </ul>

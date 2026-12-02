@@ -71,7 +71,7 @@ function HistorialConsultas() {
   return (
     <div className="historialDivPrincipal">
       <div className="cajaWithRegistros">
-        <h2 className="TituloPrincipal">Consultas Recientes</h2>
+        <h2 className="TituloPrincipalHistorial">Consultas Recientes</h2>
 
         {consultasUser?.map((consulta) => (
           <div className="divConsultasPaciente">

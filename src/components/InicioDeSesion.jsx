@@ -127,7 +127,7 @@ function InicioDeSesion() {
             </button>
           </>
         ) : (
-          <p>No hay sesión iniciada</p>
+          <p></p>
         )}
       </div>
     </div>

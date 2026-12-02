@@ -9,6 +9,7 @@ import { useAuth } from "../context/controlSesiones";
 
 function useFetchMedicos() {
   const [medicos, setMedicos] = useState([]);
+  const [notificacion, setNotificacion] = useState("");
 
   useEffect(() => {
     const fetchMedicos = async () => {
@@ -17,13 +18,18 @@ function useFetchMedicos() {
       );
 
       const result = await resultMedico.json();
-      setMedicos(result.medicos);
+      if (result.success) {
+        setMedicos(result.medicos ?? []);
+        console.log(result);
+      } else if (!result.success) {
+        setNotificacion(result.message);
+      }
     };
 
     fetchMedicos();
   }, []);
 
-  return { medicos };
+  return { medicos, notificacion };
 }
 
 function useSearch() {
@@ -31,9 +37,10 @@ function useSearch() {
   const [error, setError] = useState(null);
   const isFirstInput = useRef(true);
 
-  const { medicos } = useFetchMedicos();
+  const { medicos, notificacion } = useFetchMedicos();
 
   console.log("esto es lo que trae medico", medicos);
+  console.log("esto es lo que trae medico del mensaje", notificacion);
 
   useEffect(() => {
     if (isFirstInput.current) {
@@ -91,10 +98,8 @@ function Doctores() {
     }
   };
 
-  const EspecialidadFiltro = (e) => {
-    const idBusqueda = Number(e);
-
-    setEspecialidadId(idBusqueda);
+  const EspecialidadFiltro = (valor) => {
+    setEspecialidadId(valor === "" ? "" : Number(valor));
   };
 
   const handleSort = () => {
@@ -181,6 +186,7 @@ function Doctores() {
                   value={especialidadId}
                 >
                   <option value="">Filtrar por Especialidad</option>
+                  <option value="">Todas las especialidades</option>
                   {especialidades.map((esp) => (
                     <option value={esp.id_especialidad}>{esp.nombre}</option>
                   ))}

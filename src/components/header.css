@@ -222,6 +222,7 @@ footer p {
   box-shadow: 0 20px 45px rgb(50 191 176 / 71%);
   border: 3px solid #ffffff;
 }
+
 /* ----------------------------------------------ESPECIALIDADES------------------------------- */
 
 .areaEspecialidades {
@@ -1150,7 +1151,7 @@ input[type="date"] {
 
 .InfoEspecialidad {
   width: 70%;
-  min-height: 485px;
+  max-height: 570px;
   display: flex;
   flex-direction: row-reverse;
   margin: auto;
@@ -1487,6 +1488,44 @@ input[type="date"] {
   transform: translateY(-11px) rotate(-45deg); /* Cruza la de abajo */
 }
 
+.paginacionConsultas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.paginacionConsultas button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  background-color: #ffffff;
+  color: #1e293b;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.paginacionConsultas button:hover:not(:disabled) {
+  background-color: #f1f5f9;
+}
+
+.paginacionConsultas button.activa {
+  background-color: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.paginacionConsultas button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* --- ESTILOS PARA MÓVIL (Media Query) --- */
 @media (max-width: 768px) {
   .menu-toggle {
@@ -1521,22 +1560,51 @@ input[type="date"] {
 /* .....................................................Responsive........................................................... */
 
 @media (max-width: 480px) {
-  .MensajeBienvenida {
-    width: 90%; /* Dale más espacio en móvil, 55% es muy poco para texto largo */
+  .secccionPrimera {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
+  .hero-clinica {
+    padding: 1rem 1rem;
+  }
+
+  .divTextoBienvenida {
+    width: 95%;
+  }
+
+  .MensajeBienvenida {
+    width: 95%; /* Dale más espacio en móvil, 55% es muy poco para texto largo */
+    margin: auto;
     /* Centrado para elementos absolutos */
-    left: 50%;
+    /* left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%); */
 
     /* Opcional: si prefieres que no esté centrado verticalmente, 
        solo ajusta el left y quita el transform de arriba */
     /* left: 5%; */
   }
 
+  .tituloPrimero {
+    font-size: 3.3rem;
+  }
+
+  .divTextoBienvenida {
+    font-size: 1.7rem;
+  }
+
   .buttonAgendar {
     width: 80%;
     height: 50px;
+  }
+
+  .divImagenPrincipal {
+    width: 95%;
+    position: absolute;
+    top: 245px;
+    display: none;
   }
 
   .divImgRefenciaPrincipal {
@@ -1611,6 +1679,14 @@ input[type="date"] {
     align-items: center;
   }
 
+  .tituloPrincipal {
+    font-size: 3rem;
+  }
+
+  .PresentacionDoctores h2 {
+    font-size: 2.5rem;
+  }
+
   .tarjEspecialidad {
     width: 85%;
   }
@@ -1666,6 +1742,14 @@ input[type="date"] {
     color: #11ddb1 !important;
   }
 
+  .apartadoInformacion h1 {
+    font-size: 2.5rem;
+  }
+
+  .descripcionEspecialdiad {
+    font-size: 1.5rem;
+  }
+
   /* -------------------------------------------------detalles Medicos ---------------------------------------------------- */
 
   .seccionCentralDoctores {
@@ -1684,7 +1768,7 @@ input[type="date"] {
   }
 
   .cajaSelectFilter select {
-    width: 98%;
+    width: 90%;
     font-size: 0.7rem;
     left: 25px;
   }
@@ -1717,6 +1801,10 @@ input[type="date"] {
   }
 
   /* --------------------------------------Consultas  */
+
+  .tituloSeccionDoctores {
+    font-size: 2.5rem;
+  }
 
   .cuadroFormDatosConsultas form {
     width: 100%;
@@ -1772,5 +1860,18 @@ input[type="date"] {
     overflow: hidden; /* Esconde lo que sobra */
     text-overflow: ellipsis; /* Agrega los "..." */
     max-width: 120px; /* Ajusta este ancho según tu diseño */
+  }
+
+  .tituloPrincipalCitas {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .cuadroFormDatosConsultas {
+    width: 100%;
+  }
+
+  .camposForm {
+    width: 100%;
   }
 }

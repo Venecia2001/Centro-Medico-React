@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../../context/controlSesiones";
 
-function useCitasEspecificas({ user, reflest }) {
+export function useCitasEspecificas({ user, reflest }) {
   const [citasMedico, setCitasMedico] = useState([]);
 
   useEffect(() => {
@@ -33,6 +33,22 @@ function CitasEspecificas() {
   const { user } = useAuth();
   const [reflest, setReflest] = useState(false);
   const { citasMedico } = useCitasEspecificas({ user, reflest });
+  const [paginaActual, setPaginaActual] = useState(1);
+  const citasPorPagina = 10;
+
+  // Cálculos de paginación
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(citasMedico.length / citasPorPagina),
+  );
+  const paginaSegura = Math.min(paginaActual, totalPaginas);
+  const indiceInicio = (paginaSegura - 1) * citasPorPagina;
+  const citasVisibles = citasMedico.slice(
+    indiceInicio,
+    indiceInicio + citasPorPagina,
+  );
+
+  const handleDelete = async (id_esp) => {};
 
   // const handleStatus = async (id_cita) => {
   //   try {
@@ -81,6 +97,14 @@ function CitasEspecificas() {
   // };
 
   const actualizarCita = async (id_cita, estado) => {
+    console.log(id_cita, estado);
+    const confirmar = confirm(
+      "¿Estás seguro de modificar el estado de esta cita?",
+    );
+
+    if (!confirmar) {
+      return; // cancela la operación
+    }
     try {
       const response = await fetch(
         `http://localhost/pruebaServidor/editCitas.php`,
@@ -110,61 +134,114 @@ function CitasEspecificas() {
   return (
     <div className="divCentralCitasEspecificas">
       <h2 className="tituloCentrado">Citas Registradas</h2>
-      <table className="tableUser">
-        <thead>
-          <tr>
-            <th>№</th>
-            <th>Cedula Paciente</th>
-            <th>Nombre de Paciente</th>
-            <th>CedulaMedico</th>
-            <th>Medico</th>
-            <th>fecha</th>
-            <th>Hora</th>
-            <th>Terminos</th>
-            <th>Estado</th>
-            <th>Cancelar</th>
-            <th>Consignar</th>
-          </tr>
-        </thead>
-        <tbody>
-          {citasMedico &&
-            citasMedico.map((cita) => (
-              <tr key={cita.id_consulta}>
-                <td>{cita.id_consulta}</td>
-                <td>{cita.cedulaMedcio}</td>
-                <td>
-                  {cita.nombre_paciente} {cita.apellido_paciente}{" "}
-                </td>
-                <td>{cita.cedulaPaciente}</td>
-                <td>Dr.{cita.nombre}</td>
-                <td>{cita.fecha}</td>
-                <td>{cita.hora}</td>
-                <td>{cita.terminos}</td>
-                <td>{cita.estado}</td>
-                <td>
-                  <span
-                    class="material-symbols-outlined icons__cancel"
-                    onClick={() =>
-                      actualizarCita(cita.id_consulta, "cancelado")
-                    }
-                  >
-                    cancel
-                  </span>
-                </td>
-                <td>
-                  <span
-                    class="material-symbols-outlined icons__check"
-                    onClick={() =>
-                      actualizarCita(cita.id_consulta, "realizada")
-                    }
-                  >
-                    check_circle
-                  </span>
-                </td>
-              </tr>
-            ))}
-        </tbody>
-      </table>
+
+      <div className="contenedorTablaUser">
+        <table className="tableUser">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Cédula Paciente</th>
+              <th>Nombre de Paciente</th>
+              <th>Cédula Médico</th>
+              <th>Médico</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Términos</th>
+              <th>Estado</th>
+              <th>Cancelar</th>
+              <th>Consignar</th>
+            </tr>
+          </thead>
+          <tbody>
+            {citasMedico &&
+              citasVisibles.map((cita) => {
+                const esPendiente = cita.estado === "pendiente";
+
+                return (
+                  <tr key={cita.id_consulta}>
+                    <td data-label="№">ID Cita:{cita.id_consulta}</td>
+                    <td data-label="Cédula Paciente">{cita.cedulaPaciente}</td>
+                    <td data-label="Nombre de Paciente">
+                      {cita.nombre_paciente} {cita.apellido_paciente}
+                    </td>
+                    <td data-label="Cédula Médico">{cita.cedulaMedcio}</td>
+                    <td data-label="Médico">Dr. {cita.nombre}</td>
+                    <td data-label="Fecha">{cita.fecha}</td>
+                    <td data-label="Hora">{cita.hora}</td>
+                    <td data-label="Términos">{cita.terminos}</td>
+                    <td data-label="Estado">{cita.estado}</td>
+                    <td data-label="Cancelar">
+                      <span
+                        className={`material-symbols-outlined icons__cancel ${
+                          !esPendiente ? "icon--disabled" : ""
+                        }`}
+                        aria-disabled={!esPendiente}
+                        title={
+                          esPendiente ? "Cancelar cita" : `Cita ${cita.estado}`
+                        }
+                        onClick={
+                          esPendiente
+                            ? () =>
+                                actualizarCita(cita.id_consulta, "cancelado")
+                            : undefined
+                        }
+                      >
+                        cancel
+                      </span>
+                    </td>
+                    <td data-label="Consignar">
+                      <span
+                        className={`material-symbols-outlined icons__check ${
+                          !esPendiente ? "icon--disabled" : ""
+                        }`}
+                        aria-disabled={!esPendiente}
+                        title={
+                          esPendiente
+                            ? "Marcar como realizada"
+                            : `Cita ${cita.estado}`
+                        }
+                        onClick={
+                          esPendiente
+                            ? () =>
+                                actualizarCita(cita.id_consulta, "realizada")
+                            : undefined
+                        }
+                      >
+                        check_circle
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+          </tbody>
+        </table>
+      </div>
+
+      {citasMedico.length > 0 && (
+        <div className="paginacionCitas">
+          <button
+            type="button"
+            disabled={paginaSegura === 1}
+            onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaSegura} de {totalPaginas} ({citasMedico.length} citas)
+          </span>
+
+          <button
+            type="button"
+            disabled={paginaSegura === totalPaginas}
+            onClick={() =>
+              setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+            }
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -39,8 +39,7 @@ function useSearch() {
 
   const { medicos, notificacion } = useFetchMedicos();
 
-  console.log("esto es lo que trae medico", medicos);
-  console.log("esto es lo que trae medico del mensaje", notificacion);
+  // console.log("esto es lo que trae medico", medicos);
 
   useEffect(() => {
     if (isFirstInput.current) {
@@ -197,7 +196,7 @@ function Doctores() {
           </div>
         </div>
         <div className="resultadosDoctores">
-          {filtroOptimo.slice(0, 6).map((medico) => (
+          {filtroOptimo.map((medico) => (
             <div className="CardDoctor" key={medico.id_usuario}>
               <div className="espacioImagenDr">
                 <img

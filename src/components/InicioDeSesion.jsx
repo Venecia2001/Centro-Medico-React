@@ -76,10 +76,10 @@ function InicioDeSesion() {
       <form onSubmit={handleSubmit(onSubmit)} className="formInicioSesion">
         <div className="divInternoForm">
           <div className="CabazeraDeForm">
-            <h2>Inicio de Sesion</h2>
+            <h2>Inicio de Sesión</h2>
 
             <p>
-              Inicia sesion para disfritar de todos los beneficios de esta
+              Inicia sesión para disfritar de todos los beneficios de esta
               plataforma de salud
             </p>
           </div>

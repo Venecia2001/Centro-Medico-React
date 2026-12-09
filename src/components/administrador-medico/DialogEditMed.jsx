@@ -67,7 +67,7 @@ function DialogEditMed({
       if (!result.success) {
         mostrarNotificacion(
           "error",
-          respuesta.message || "Error al actualizar datos del médico.",
+          result.message || "Error al actualizar datos del médico.",
         );
       }
     } catch (error) {
@@ -77,7 +77,7 @@ function DialogEditMed({
 
   return (
     <div className="CuadroInternoDialogEdit">
-      <h2>Editar datos del Medico</h2>
+      <h2>Editar Médico</h2>
       <form action="" onSubmit={handleSubmit(enviarEditMed)}>
         <input type="hidden" {...register("id_usuario")} />
 

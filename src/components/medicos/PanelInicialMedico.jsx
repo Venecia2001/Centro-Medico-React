@@ -3,6 +3,7 @@ import { useAuth } from "../../context/controlSesiones";
 import { useForm } from "react-hook-form";
 import DialogEditMed from "../administrador-medico/DialogEditMed";
 import FormImagen from "./FormImagen";
+import { useCitasEspecificas } from "./CitasEspecificas.jsx";
 
 function useFetchMedicos({ userId, reloadMedicos, fotoUrl }) {
   const [medico, setMedico] = useState();
@@ -36,12 +37,17 @@ function PanelInicialMedico() {
   const { user } = useAuth();
   const [reloadMedicos, setReloadMedicos] = useState(false);
   const [openDialog, setOpenDialog] = useState(false);
+  const [notificacion, setNotificacion] = useState(null);
   const [fotoUrl, setFotoUrl] = useState("ruta/inicial/foto.jpg");
   const { medico } = useFetchMedicos({
     userId: user?.id,
     reloadMedicos,
     fotoUrl,
   });
+
+  const { citasMedico } = useCitasEspecificas({ user, reflest: reloadMedicos });
+
+  console.log("citasMedico", citasMedico);
 
   const openDialogEdit = () => {
     setOpenDialog(true);
@@ -66,37 +72,45 @@ function PanelInicialMedico() {
           <h2>Datos Personales</h2>
           <ul className="ulCentral">
             <li className="itenMedico">
-              <strong>Cedula</strong> {medico[0].cedula}
+              <strong>Cedula:</strong> {medico[0].cedula}
             </li>
             <li className="itenMedico">
-              <strong>Nombre</strong> {medico[0].nombre}
+              <strong>Nombre: </strong> {medico[0].nombre}
             </li>
             <li className="itenMedico">
-              <strong>Apellido</strong> {medico[0].apellido}
+              <strong>Apellido: </strong> {medico[0].apellido}
             </li>
             <li className="itenMedico">
-              <strong>Telefono</strong>
+              <strong>Telefono: </strong>
               {medico[0].telefono}
             </li>
             <li className="itenMedico">
-              <strong>Email</strong>
+              <strong>Email: </strong>
               {medico[0].email}
             </li>
             <li className="itenMedico">
-              <strong>Fecha de Nacimiento</strong> {medico[0].fecha_nacimiento}
+              <strong>Fecha de Nacimiento: </strong>{" "}
+              {medico[0].fecha_nacimiento}
             </li>
             <li className="itenMedico">
               {" "}
-              <strong>Especialidad</strong> {medico[0].nombreEsp}
+              <strong>Especialidad: </strong> {medico[0].nombreEsp}
             </li>
             <li className="itenMedico">
-              <strong>Contraseña</strong>
+              <strong>Contraseña: </strong>
               {medico[0].passwordd}
             </li>
             <li>
-              <button onClick={openDialogEdit}>Editar</button>
+              <button className="btnEditDatos" onClick={openDialogEdit}>
+                Editar
+              </button>
             </li>
           </ul>
+          {/* {notificacion && (
+            <div className="notificacion">
+              <p>{notificacion}</p>
+            </div>
+          )} */}
         </div>
         <div className="Datos DatosAdicionales">
           <div className="divSecundario divCargarFoto">
@@ -124,8 +138,15 @@ function PanelInicialMedico() {
               />
             </div>
           </div>
-          <div className="divSecundario divDatosAdicionales">
-            <div className=""></div>
+          <div className="divSecundario divDatosAdicionales tarjeta-citas-historicas">
+            <div className="zona-titulo">
+              <h3>Citas Solicitadas</h3>
+              <span>Registro total acumulado</span>
+            </div>
+
+            <div className="zona-numero">
+              <span className="contador">{citasMedico.length}</span>
+            </div>
           </div>
         </div>
 
@@ -134,6 +155,7 @@ function PanelInicialMedico() {
             medico={medico[0]}
             closeDialog={() => setOpenDialog(false)}
             refreshMedicos={() => setReloadMedicos((prev) => !prev)}
+            setNotificacion={setNotificacion}
           />
         </dialog>
       </div>

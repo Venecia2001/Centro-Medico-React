@@ -215,6 +215,7 @@ function DialogMedRegister({
           {...register("id_especialidad", {
             required: "Debe seleccionar una Especialidad",
           })}
+          className="selectEspecialidad"
         >
           <option value="">Selecciona Especilaidad</option>
           {especialidades.map((esp) => (
@@ -239,8 +240,8 @@ function DialogMedRegister({
         </button>
       </form>
 
-      <button type="button" onClick={closeDialogResg}>
-        Cancelar
+      <button type="button" className="btn_close" onClick={closeDialogResg}>
+        X
       </button>
     </div>
   );

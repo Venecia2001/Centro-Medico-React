@@ -8,6 +8,21 @@ function EspecialidadesMedicas() {
   const [openDialogEspEdit, setOpenDialogEspEdit] = useState(false);
   const [fotoPrevia, setFotoPrevia] = useState(null);
 
+  const [paginaActual, setPaginaActual] = useState(1);
+  const especialidadesPorPagina = 5;
+
+  // Cálculos de paginación
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(especialidades.length / especialidadesPorPagina),
+  );
+  const paginaSegura = Math.min(paginaActual, totalPaginas);
+  const indiceInicio = (paginaSegura - 1) * especialidadesPorPagina;
+  const especialidadesVisibles = especialidades.slice(
+    indiceInicio,
+    indiceInicio + especialidadesPorPagina,
+  );
+
   const {
     register,
     handleSubmit,
@@ -155,7 +170,7 @@ function EspecialidadesMedicas() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ idEsp: id_esp }), // ✅ enviar como objeto
+          body: JSON.stringify({ idEsp: id_esp }), // enviar como objeto
         },
       );
 
@@ -169,26 +184,27 @@ function EspecialidadesMedicas() {
   };
 
   return (
-    <div>
+    <div className="divPrincipalEspecialidades">
       <h2 className="titulosPrincipales">Especialidades</h2>
-      <button onClick={openDialog} className="botonAgregarEsp">
-        Agregar Usuario
-      </button>
+
       <table className="tableUserEspecialidad">
         <thead>
-          <th>N_Especialidad</th>
-          <th>nombre</th>
-          <th>Foto relacionada</th>
-          <th>costo</th>
-          <th>Editar</th>
-          <th>Eliminar</th>
+          <tr>
+            <th>N_Especialidad</th>
+            <th>nombre</th>
+            <th>costo</th>
+            <th>Foto relacionada</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
+          </tr>
         </thead>
         <tbody>
-          {especialidades.map((esp) => (
+          {especialidadesVisibles.map((esp) => (
             <tr key={esp.id_especialidad}>
-              <td>{esp.id_especialidad}</td>
-              <td>{esp.nombre}</td>
-              <td>
+              <td data-label="N_Especialidad">{esp.id_especialidad}</td>
+              <td data-label="nombre">{esp.nombre}</td>
+              <td data-label="costo">$ {esp.costo}</td>
+              <td data-label="Foto relacionada">
                 <img
                   src={`http://localhost/pruebaServidor/${esp.foto_relac}`}
                   alt="foto"
@@ -199,19 +215,18 @@ function EspecialidadesMedicas() {
                   }}
                 />
               </td>
-              <td>$ {esp.costo}</td>
-              <td>
+              <td data-label="Editar">
                 <span
                   onClick={() => handleEditEsp(esp)}
-                  class="material-symbols-outlined icon__edit"
+                  className="material-symbols-outlined icon__edit"
                 >
                   edit
                 </span>
               </td>
-              <td>
+              <td data-label="Eliminar">
                 <span
                   onClick={() => handleDelete(esp.id_especialidad)}
-                  class="material-symbols-outlined icons__delete"
+                  className="material-symbols-outlined icons__delete"
                 >
                   delete
                 </span>
@@ -219,7 +234,46 @@ function EspecialidadesMedicas() {
             </tr>
           ))}
         </tbody>
+        <tfoot>
+          <tr>
+            <td data-label="Total">Total</td>
+            <td data-label="Especialidades">{especialidades.length}</td>
+            <td data-label="Acción">
+              <button onClick={openDialog} className="botonAgregarEsp">
+                Agregar Especialidad
+              </button>
+            </td>
+          </tr>
+        </tfoot>
       </table>
+
+      {/* Controles de paginación */}
+      {especialidadesVisibles.length > 0 && (
+        <div className="paginacionCitas">
+          <button
+            type="button"
+            disabled={paginaSegura === 1}
+            onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaSegura} de {totalPaginas} (
+            {especialidadesVisibles.length} especialidades)
+          </span>
+
+          <button
+            type="button"
+            disabled={paginaSegura === totalPaginas}
+            onClick={() =>
+              setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+            }
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
 
       <dialog className="dialogRegistro" open={openDialogEsp}>
         <h2>Registro De Especialidades</h2>
@@ -280,8 +334,12 @@ function EspecialidadesMedicas() {
             Registrar
           </button>
         </form>
-        <button type="button" onClick={cerrarDialog}>
-          Cerrar
+        <button
+          type="button"
+          className="btnCancelDialogEdit"
+          onClick={cerrarDialog}
+        >
+          X
         </button>
       </dialog>
 
@@ -333,8 +391,6 @@ function EspecialidadesMedicas() {
             type="file"
             accept="image/*"
             {...registerEsp("fotoEsp", {
-              // Para EDICIÓN, el 'required' suele ser opcional,
-              // ya que si no elige nada, se queda la foto anterior.
               validate: {
                 size: (files) =>
                   !files[0] || files[0]?.size < 2000000 || "Máximo 2MB",

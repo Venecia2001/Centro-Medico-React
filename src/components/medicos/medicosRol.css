@@ -45,14 +45,14 @@ body {
 }
 
 .divCentralDatosMedico h2 {
-  font-size: 2rem;
+  font-size: 2.4rem;
   color: rgb(30, 30, 30);
   margin-bottom: 20px;
 }
 
 .Datos {
   width: 50%;
-  min-height: 400px;
+  min-height: 570px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -64,7 +64,8 @@ body {
 }
 
 .itenMedico {
-  margin-bottom: 12px;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
 }
 
 .dialogGeneral {
@@ -72,23 +73,22 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%); /* El truco mágico para el centro exacto */
-  width: 40%;
+  width: 35%;
   min-height: 400px;
   padding: 12px;
-  background-color: #0a648ff4;
+  background-color: #abe8d7f4;
   border: none;
   border-radius: 9px;
-  color: white;
+  z-index: 1000; /* Asegura que esté por encima de otros elementos */
 
   max-height: 85vh; /* Limita la altura al 85% de la ventana del navegador */
   overflow-y: auto; /* Crea una barra de desplazamiento si el contenido crece */
   box-sizing: border-box;
+}
 
-  /* position: relative; */
-  /* display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center; */
+.dialogGeneral::backdrop {
+  background-color: rgba(0, 0, 0, 0.837); /* Oscurece el fondo */
+  backdrop-filter: blur(3px); /* Desenfoque opcional */
 }
 
 .divDialogRegistro {
@@ -112,12 +112,12 @@ body {
   background-color: transparent;
   margin-bottom: 10px;
   border: none;
-  border-bottom: 2px solid white;
-  color: rgb(255, 255, 255);
+  border-bottom: 2px solid rgb(0, 74, 63);
+  color: rgb(52, 52, 52);
 }
 
 input::placeholder {
-  color: #ffffff;
+  color: #414141;
   font-style: italic;
   font-size: 16px;
   opacity: 1;
@@ -144,6 +144,91 @@ input::placeholder {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
+.tarjeta-citas-historicas {
+  /* Ocupa todo el ancho disponible de la fila inferior */
+  width: 90%;
+  min-height: 170px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  position: relative;
+
+  /* División diagonal limpia entre el gris claro y el verde azulado (teal) */
+  background: linear-gradient(
+    112deg,
+    #f2f2f2 0%,
+    #f2f2f2 52%,
+    #008080 52.3%,
+    #006666 100%
+  );
+
+  /* Distribución interna en 2 columnas */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 24px 32px;
+  box-sizing: border-box;
+}
+
+/* Parte superior izquierda: Nombre / Título */
+.zona-titulo {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Lo pega arriba */
+  align-items: flex-start; /* Lo pega a la izquierda */
+  z-index: 1;
+}
+
+.zona-titulo h3 {
+  margin: 0;
+  color: #008080;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.zona-titulo span {
+  margin-top: 6px;
+  color: #555555;
+  font-size: 0.95rem;
+}
+
+/* Parte inferior derecha: Número */
+.zona-numero {
+  display: flex;
+  justify-content: flex-end; /* Lo pega a la derecha */
+  align-items: flex-end; /* Lo pega abajo */
+  z-index: 1;
+}
+
+.zona-numero .contador {
+  color: #ffffff;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Ajuste responsivo para pantallas pequeñas */
+@media (max-width: 600px) {
+  .tarjeta-citas-historicas {
+    background: linear-gradient(
+      145deg,
+      #f2f2f2 0%,
+      #f2f2f2 50%,
+      #008080 50.3%,
+      #006666 100%
+    );
+    padding: 20px;
+  }
+
+  .zona-titulo h3 {
+    font-size: 1.15rem;
+  }
+
+  .zona-numero .contador {
+    font-size: 2.8rem;
+  }
+}
+
 .DatosPersonales {
   flex-direction: column;
   justify-content: center;
@@ -154,6 +239,7 @@ input::placeholder {
   border: none;
   color: #4f4f4f;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  width: 35%;
 }
 
 .DatosPersonales h2 {
@@ -259,7 +345,7 @@ input::placeholder {
   border-radius: 6px;
   font-weight: bold;
   cursor: pointer;
-
+  width: 100px;
   transition: background 0.3s;
 }
 
@@ -269,7 +355,7 @@ input::placeholder {
 }
 
 .tituloPrincipalHorario {
-  font-size: 2.2rem;
+  font-size: 3.5rem;
   text-align: center;
   color: teal;
 }
@@ -288,7 +374,21 @@ input::placeholder {
   color: #ffffff;
 }
 
+.btnEditDatos {
+  width: 50%;
+  height: 35px;
+  background-color: teal;
+  border: none;
+  border-radius: 9px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
 .btnCargarNewFoto:hover {
+  background-color: rgb(4, 157, 157);
+}
+
+.btnEditDatos:hover {
   background-color: rgb(4, 157, 157);
 }
 
@@ -298,6 +398,13 @@ input::placeholder {
 
 .icons__cancel:hover {
   color: #ff0707;
+}
+
+.icon--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  pointer-events: none;
+  user-select: none;
 }
 
 .icons__check {
@@ -310,7 +417,7 @@ input::placeholder {
 
 .tituloCentrado {
   text-align: center;
-  font-size: 2.3rem;
+  font-size: 3.5rem;
   color: teal;
 }
 
@@ -318,4 +425,251 @@ input::placeholder {
   text-align: center;
   font-size: 1.3rem;
   color: rgb(79, 79, 79);
+}
+
+.selectDeHorarios {
+  background-color: #cacaca24;
+  border: 1px solid #dddddd;
+  border-radius: 9px;
+  color: rgb(49, 49, 49);
+  height: 40px;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+.divCentralCitasEspecificas {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0 12px 24px;
+}
+
+.contenedorTablaUser {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.tableUser {
+  width: 80%;
+  border-collapse: collapse;
+}
+
+.paginacionCitas {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (max-width: 820px) {
+  .PanelPrincipalHorarios {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .PanelRegistroHorarios,
+  .EspTableHorarios {
+    width: 100%;
+  }
+
+  .PanelRegistroHorarios .selectDia,
+  .PanelRegistroHorarios .inputHoras,
+  .PanelRegistroHorarios .enviar {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 700px) {
+  .EspTableHorarios .tableUser thead {
+    display: none;
+  }
+
+  .EspTableHorarios .tableUser,
+  .EspTableHorarios .tableUser tbody,
+  .EspTableHorarios .tableUser tr,
+  .EspTableHorarios .tableUser td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .EspTableHorarios .tableUser tr {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+
+  .EspTableHorarios .tableUser td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eef2f6;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .EspTableHorarios .tableUser td:last-child {
+    border-bottom: none;
+  }
+
+  .EspTableHorarios .tableUser td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #0f766e;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .tableUser thead {
+    display: none;
+  }
+
+  .tableUser,
+  .tableUser tbody,
+  .tableUser tr,
+  .tableUser td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .tableUser tr {
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+
+  .tableUser td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid #eef2f6;
+    text-align: right;
+    word-break: break-word;
+  }
+
+  .tableUser td:last-child {
+    border-bottom: none;
+  }
+
+  .tableUser td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: #0f766e;
+    text-align: left;
+    flex-shrink: 0;
+  }
+}
+
+/* --- Tablet (hasta 900px) --- */
+@media (max-width: 900px) {
+  .divCentralDatosMedico {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* --- Móvil (hasta 600px) --- */
+@media (max-width: 600px) {
+  .divCentralDinamico {
+    margin-left: 0px;
+  }
+  .divCentralDatosMedico {
+    padding: 0 10px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .DatosPersonales {
+    width: 100%;
+  }
+
+  .Datos,
+  .divSecundario {
+    padding: 14px;
+    border-radius: 10px;
+    width: 100%;
+  }
+
+  .tituloPrincipalHorario {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-left: 0px;
+  }
+
+  .divCargarFoto {
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .FotoUsuarioLogueado {
+    margin-top: 8px;
+  }
+
+  .tarjeta-citas-historicas {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .zona-numero {
+    align-self: flex-end;
+  }
+
+  .btnEditDatos {
+    width: 100%;
+  }
+
+  .dialogGeneral {
+    width: 98%;
+    min-height: 300px;
+  }
+
+  /* ---------------------------------------PARTE DE CITAS MEDICAS---------------------------------------*/
+
+  .tituloCentrado {
+    font-size: 2.5rem;
+  }
+
+  .PanelRegistroHorarios {
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .PanelRegistroHorarios form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .drLogueado {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #ffffff;
+  }
+
+  .selectDia {
+    width: 80%;
+  }
+
+  .inputHoras {
+    width: 80% !important;
+  }
 }

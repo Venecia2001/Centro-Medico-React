@@ -65,6 +65,7 @@ function FormEditHorarios({
         <input type="hidden" {...register("id_horario")} />
 
         <select
+          className="selectDeHorarios"
           {...register("dia", {
             required: "Debe seleccionar un día",
             validate: (value) => value !== "" || "Selección obligatoria",
@@ -97,6 +98,7 @@ function FormEditHorarios({
         {errors.hora_cese && <p>{errors.hora_cese.message}</p>}
 
         <select
+          className="selectDeHorarios"
           {...register("estatus", {
             required: "Debe seleccionar una opcion",
           })}
@@ -110,8 +112,12 @@ function FormEditHorarios({
           Editar
         </button>
       </form>
-      <button type="button" onClick={closeDialog}>
-        Cancelar
+      <button
+        type="button"
+        onClick={closeDialog}
+        className="btnCancelDialogEdit"
+      >
+        X
       </button>
     </div>
   );

@@ -31,6 +31,21 @@ function PanelMedicos() {
   const [openDialogRegistro, setOpenDialogRegistro] = useState(false);
   const [notificacion, setNotificacion] = useState(null);
 
+  const [paginaActual, setPaginaActual] = useState(1);
+  const usuariosPorPagina = 8;
+
+  // Cálculos de paginación
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(medicos.length / usuariosPorPagina),
+  );
+  const paginaSegura = Math.min(paginaActual, totalPaginas);
+  const indiceInicio = (paginaSegura - 1) * usuariosPorPagina;
+  const usuariosVisibles = medicos.slice(
+    indiceInicio,
+    indiceInicio + usuariosPorPagina,
+  );
+
   const navigate = useNavigate();
 
   const handleEditMed = (medico) => {
@@ -75,7 +90,7 @@ function PanelMedicos() {
 
   return (
     <div className="className">
-      <h1 className="titulosPrincipales">Medicos Registrados</h1>
+      <h1 className="titulosPrincipales">Médicos Registrados</h1>
       <table className="tableUser">
         <thead>
           <tr>
@@ -91,7 +106,36 @@ function PanelMedicos() {
           </tr>
         </thead>
         <tbody>
-          {medicos.map((med) => (
+          {usuariosVisibles.map((med) => (
+            <tr key={med.id_usuario ?? med.cedula}>
+              <td data-label="Cédula">{med.cedula}</td>
+              <td data-label="Nombre">{med.nombre}</td>
+              <td data-label="Apellido">{med.apellido}</td>
+              <td data-label="Correo">{med.email}</td>
+              <td data-label="Fecha de Nacimiento">{med.fecha_nacimiento}</td>
+              <td data-label="Teléfono">{med.telefono}</td>
+              <td data-label="Especialidad">{med.nombreEsp}</td>
+              <td data-label="Editar">
+                <span
+                  onClick={() => handleEditMed(med)}
+                  className="material-symbols-outlined icon__edit"
+                >
+                  edit
+                </span>
+              </td>
+              <td data-label="Eliminar">
+                <span
+                  onClick={() => handleDelete(med.id_usuario)}
+                  className="material-symbols-outlined icons__delete"
+                >
+                  delete
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+        {/* <tbody>
+          {usuariosVisibles.map((med) => (
             <tr>
               <td>{med.cedula}</td>
               <td>{med.nombre}</td>
@@ -118,12 +162,12 @@ function PanelMedicos() {
               </td>
             </tr>
           ))}
-        </tbody>
+        </tbody> */}
         <tfoot>
           <tr>
-            <td>Total </td>
-            <td>{medicos.length}</td>
-            <td>
+            <td data-label="Total">Total</td>
+            <td data-label="Usuarios">{medicos.length}</td>
+            <td data-label="Acción">
               <button className="butonAgregar" onClick={hadleOpenFormRegister}>
                 Agregar Medico
               </button>
@@ -131,6 +175,32 @@ function PanelMedicos() {
           </tr>
         </tfoot>
       </table>
+
+      {medicos.length > 0 && (
+        <div className="paginacionCitas">
+          <button
+            type="button"
+            disabled={paginaSegura === 1}
+            onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaSegura} de {totalPaginas} ({medicos.length} médicos)
+          </span>
+
+          <button
+            type="button"
+            disabled={paginaSegura === totalPaginas}
+            onClick={() =>
+              setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+            }
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
 
       {notificacion && (
         <div className={`alerta alerta-${notificacion.tipo}`}>

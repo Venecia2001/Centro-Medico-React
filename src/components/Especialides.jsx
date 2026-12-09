@@ -9,7 +9,7 @@ function Especialides() {
 
   return (
     <div className="areaEspecialidades" id="especialidades">
-      <h2 className="tituloPrincipal">Especialidades Medicas</h2>
+      <h2 className="tituloPrincipal">Especialidades Médicas</h2>
       <section className="listEspecialidades">
         {especialidades &&
           especialidades.map((esp) => (

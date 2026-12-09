@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useAuth } from "../../context/controlSesiones";
 import { useNavigate } from "react-router-dom";
 
-function useFetchPacientes({ tipoMensaje }) {
+function useFetchPacientes({ reloadKey }) {
   const [usuariosRegistrados, setUsuariosRegistrados] = useState([]);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ function useFetchPacientes({ tipoMensaje }) {
     };
 
     getUser();
-  }, [tipoMensaje]);
+  }, [reloadKey]);
 
   return { usuariosRegistrados };
 }
@@ -30,10 +30,29 @@ function PanelInicial() {
   const [openDialogRegistro, setOpenDialogRegisto] = useState(false);
   const [mensaje, setMensaje] = useState(null);
   const [tipoMensaje, setTipoMensaje] = useState(null);
-
+  const [reloadKey, setReloadKey] = useState(0);
   const { user } = useAuth();
-  const { usuariosRegistrados } = useFetchPacientes({ tipoMensaje });
+  const { usuariosRegistrados } = useFetchPacientes({ reloadKey });
   const navigate = useNavigate();
+
+  const forzarRecargaUsuarios = () => {
+    setReloadKey((prev) => prev + 1);
+  };
+
+  const [paginaActual, setPaginaActual] = useState(1);
+  const usuariosPorPagina = 10;
+
+  // Cálculos de paginación
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(usuariosRegistrados.length / usuariosPorPagina),
+  );
+  const paginaSegura = Math.min(paginaActual, totalPaginas);
+  const indiceInicio = (paginaSegura - 1) * usuariosPorPagina;
+  const usuariosVisibles = usuariosRegistrados.slice(
+    indiceInicio,
+    indiceInicio + usuariosPorPagina,
+  );
 
   console.log(usuariosRegistrados);
 
@@ -109,7 +128,7 @@ function PanelInicial() {
         setMensaje("✅ Los datos del Usuario fueron actualizados con exito.");
         setTipoMensaje("success");
         setOpen(false);
-        navigate("/administrador");
+        forzarRecargaUsuarios();
       }
     } catch (error) {
       setMensaje(result.message);
@@ -128,7 +147,6 @@ function PanelInicial() {
     if (!confirmar) {
       return; // cancela la operación
     }
-
     try {
       const response = await fetch(
         "http://localhost/pruebaServidor/eliminarUser.php",
@@ -137,7 +155,7 @@ function PanelInicial() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ idUsuario: idUser }), // ✅ enviar como objeto
+          body: JSON.stringify({ idUser: idUser }),
         },
       );
 
@@ -145,7 +163,7 @@ function PanelInicial() {
       if (result.success) {
         setMensaje("✅ El registro fue elimindo de forma exitosa");
         setTipoMensaje("success");
-        navigate("/administrador");
+        forzarRecargaUsuarios();
       }
     } catch (error) {
       setMensaje("❌ Ocurrió un error al eliminar el usuario");
@@ -172,6 +190,7 @@ function PanelInicial() {
         setMensaje("✅ Usuario registrado correctamente");
         setTipoMensaje("success"); //  esto hace que el useEffect vuelva a cargar los usuarios
         setOpenDialogRegisto(false);
+        forzarRecargaUsuarios();
       }
     } catch (error) {
       console.error("Error al enviar datos:", error);
@@ -204,27 +223,27 @@ function PanelInicial() {
           </tr>
         </thead>
         <tbody>
-          {usuariosRegistrados.map((user) => (
-            <tr>
-              <td>{user.cedula}</td>
-              <td>{user.nombre}</td>
-              <td>{user.apellido}</td>
-              <td>{user.email}</td>
-              <td>{user.fecha_nacimiento}</td>
-              <td>{user.telefono}</td>
-              <td>{user.nombre_rol}</td>
-              <td>
+          {usuariosVisibles.map((user) => (
+            <tr key={user.id_usuario ?? user.cedula}>
+              <td data-label="Cédula">{user.cedula}</td>
+              <td data-label="Nombre">{user.nombre}</td>
+              <td data-label="Apellido">{user.apellido}</td>
+              <td data-label="Correo">{user.email}</td>
+              <td data-label="Fecha de Nacimiento">{user.fecha_nacimiento}</td>
+              <td data-label="Teléfono">{user.telefono}</td>
+              <td data-label="Rol">{user.nombre_rol}</td>
+              <td data-label="Editar">
                 <span
                   onClick={() => handleEditUser(user.cedula)}
-                  class="material-symbols-outlined icon__edit"
+                  className="material-symbols-outlined icon__edit"
                 >
                   edit
                 </span>
               </td>
-              <td>
+              <td data-label="Eliminar">
                 <span
                   onClick={() => handleDelete(user.id_usuario)}
-                  class="material-symbols-outlined icons__delete"
+                  className="material-symbols-outlined icons__delete"
                 >
                   delete
                 </span>
@@ -234,9 +253,9 @@ function PanelInicial() {
         </tbody>
         <tfoot>
           <tr>
-            <td>Total </td>
-            <td>{usuariosRegistrados.length}</td>
-            <td>
+            <td data-label="Total">Total</td>
+            <td data-label="Usuarios">{usuariosRegistrados.length}</td>
+            <td data-label="Acción">
               <button className="butonAgregar" onClick={openDialog}>
                 Agregar Usuario
               </button>
@@ -244,6 +263,33 @@ function PanelInicial() {
           </tr>
         </tfoot>
       </table>
+
+      {usuariosRegistrados.length > 0 && (
+        <div className="paginacionCitas">
+          <button
+            type="button"
+            disabled={paginaSegura === 1}
+            onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+          >
+            Anterior
+          </button>
+
+          <span>
+            Página {paginaSegura} de {totalPaginas} (
+            {usuariosRegistrados.length} usuarios)
+          </span>
+
+          <button
+            type="button"
+            disabled={paginaSegura === totalPaginas}
+            onClick={() =>
+              setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+            }
+          >
+            Siguiente
+          </button>
+        </div>
+      )}
 
       {mensaje && (
         <div
@@ -390,10 +436,10 @@ function PanelInicial() {
           <button className="enviar" type="submit">
             Editar
           </button>
+          <button type="button" onClick={cerrarDialog}>
+            X
+          </button>
         </form>
-        <button type="button" onClick={cerrarDialog}>
-          Cerrar
-        </button>
       </dialog>
 
       <dialog className="dialogRegistro" open={openDialogRegistro}>

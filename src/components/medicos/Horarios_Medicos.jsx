@@ -154,7 +154,9 @@ export default function Horarios_Medicos() {
       <div className="PanelPrincipalHorarios">
         <div className="PanelRegistroHorarios">
           <form action="" onSubmit={handleSubmit(registerHours)}>
-            <label htmlFor="">Dr Actuante</label>
+            <label htmlFor="" className="drLogueado">
+              Dr Actuante
+            </label>
             <input type="hidden" {...register("medico_relac")} />
             <select
               name=""
@@ -197,35 +199,39 @@ export default function Horarios_Medicos() {
         <div className="EspTableHorarios">
           <table className="tableUser">
             <thead>
-              <th>N Horario</th>
-              <th>Dia</th>
-              <th>Hora de Inicio</th>
-              <th>Hora de Salida</th>
-              <th>Estado</th>
-              <th>Editar</th>
-              <th>Eliminar</th>
+              <tr>
+                <th>N Horario</th>
+                <th>Dia</th>
+                <th>Hora de Inicio</th>
+                <th>Hora de Salida</th>
+                <th>Estado</th>
+                <th>Editar</th>
+                <th>Eliminar</th>
+              </tr>
             </thead>
             <tbody>
               {listHorarios &&
                 listHorarios.map((horario) => (
                   <tr key={horario.horario_id}>
-                    <td>{horario.horario_id}</td>
-                    <td>{diasSemana[horario.dia] || "No definido"}</td>
-                    <td>{horario.hora_inicio}</td>
-                    <td>{horario.hora_cese}</td>
-                    <td>{horario.estatus}</td>
-                    <td>
+                    <td data-label="N Horario">{horario.horario_id}</td>
+                    <td data-label="Dia">
+                      {diasSemana[horario.dia] || "No definido"}
+                    </td>
+                    <td data-label="Hora de Inicio">{horario.hora_inicio}</td>
+                    <td data-label="Hora de Salida">{horario.hora_cese}</td>
+                    <td data-label="Estado">{horario.estatus}</td>
+                    <td data-label="Editar">
                       <span
                         onClick={() => editHorario(horario)}
-                        class="material-symbols-outlined icon__edit"
+                        className="material-symbols-outlined icon__edit"
                       >
                         edit
                       </span>
                     </td>
-                    <td>
+                    <td data-label="Eliminar">
                       <span
                         onClick={() => eliminarHorario(horario.horario_id)}
-                        class="material-symbols-outlined icons__delete"
+                        className="material-symbols-outlined icons__delete"
                       >
                         delete
                       </span>

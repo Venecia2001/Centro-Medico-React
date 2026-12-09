@@ -44,6 +44,28 @@ function HistorialConsultas() {
   const [estadoConsulta, setEstadoConsulta] = useState(false);
   const { consultasUser } = useConsultasUser(estadoConsulta);
 
+  // --- Paginación (máximo 10 tarjetas por página) ---
+  const [paginaActual, setPaginaActual] = useState(1);
+  const consultasPorPagina = 7;
+
+  const totalConsultas = consultasUser?.length || 0;
+  const totalPaginas = Math.max(
+    1,
+    Math.ceil(totalConsultas / consultasPorPagina),
+  );
+
+  useEffect(() => {
+    if (paginaActual > totalPaginas) {
+      setPaginaActual(totalPaginas);
+    }
+  }, [totalPaginas, paginaActual]);
+
+  const indiceInicio = (paginaActual - 1) * consultasPorPagina;
+  const indiceFin = indiceInicio + consultasPorPagina;
+  const consultasPaginadas =
+    consultasUser?.slice(indiceInicio, indiceFin) || [];
+  // ----------------------------------------------------
+
   console.log("estan son las consultas de ese paciente", consultasUser);
 
   const cancelarConsulta = async (idConsulta) => {
@@ -71,10 +93,10 @@ function HistorialConsultas() {
   return (
     <div className="historialDivPrincipal">
       <div className="cajaWithRegistros">
-        <h2 className="TituloPrincipalHistorial">Consultas Recientes</h2>
+        <h2 className="TituloPrincipalHistorial">Consultas Recientes dd</h2>
 
-        {consultasUser?.map((consulta) => (
-          <div className="divConsultasPaciente">
+        {consultasPaginadas.map((consulta) => (
+          <div className="divConsultasPaciente" key={consulta.id_consulta}>
             <div className="itenConsulta NombrePaciente">
               <div className="iconoRef">
                 <span className="material-symbols-outlined">
@@ -139,18 +161,81 @@ function HistorialConsultas() {
                 {/* <span class="material-symbols-outlined">edit_calendar</span> */}
                 <span className="material-symbols-outlined">edit_calendar</span>
               </div>
-              <div className="infoRef infoDividida">
-                {/* <span class="material-symbols-outlined">edit</span> */}
+              {/* <div className="infoRef infoDividida">
+                
                 <span
                   onClick={() => cancelarConsulta(consulta.id_consulta)}
                   className="material-symbols-outlined iconoCancelacion"
                 >
                   cancel
                 </span>
-              </div>
+              </div> */}
+              {(() => {
+                const esPendiente = consulta.estado === "pendiente";
+
+                return (
+                  <>
+                    <div className="infoRef infoDividida">
+                      <span
+                        className={`material-symbols-outlined icons__cancel ${
+                          !esPendiente ? "icon--disabled" : ""
+                        }`}
+                        aria-disabled={!esPendiente}
+                        title={
+                          esPendiente
+                            ? "Cancelar cita"
+                            : `Cita ${consulta.estado}`
+                        }
+                        onClick={
+                          esPendiente
+                            ? () => cancelarConsulta(consulta.id_consulta)
+                            : undefined
+                        }
+                      >
+                        cancel
+                      </span>
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
         ))}
+
+        {totalConsultas > consultasPorPagina && (
+          <div className="paginacionConsultas">
+            <button
+              type="button"
+              onClick={() => setPaginaActual((prev) => Math.max(1, prev - 1))}
+              disabled={paginaActual === 1}
+            >
+              Anterior
+            </button>
+
+            {Array.from({ length: totalPaginas }, (_, index) => index + 1).map(
+              (numeroPagina) => (
+                <button
+                  type="button"
+                  key={numeroPagina}
+                  onClick={() => setPaginaActual(numeroPagina)}
+                  className={paginaActual === numeroPagina ? "activa" : ""}
+                >
+                  {numeroPagina}
+                </button>
+              ),
+            )}
+
+            <button
+              type="button"
+              onClick={() =>
+                setPaginaActual((prev) => Math.min(totalPaginas, prev + 1))
+              }
+              disabled={paginaActual === totalPaginas}
+            >
+              Siguiente
+            </button>
+          </div>
+        )}
       </div>
 
       <dialog className="dialogReprogramarCita">

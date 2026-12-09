@@ -146,8 +146,7 @@ function App() {
           }
         />
       </Routes>
-
-      <Footer />
+      {![1, 3].includes(user?.rol) && <Footer />}
     </BrowserRouter>
   );
 }

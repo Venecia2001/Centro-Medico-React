@@ -1,16 +1,22 @@
-# React + Vite
+# Clínica Integral — Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interfaz web desacoplada para la gestión de clínicas médicas, desarrollada con **React** y **Vite**, consumiendo una API REST construida en PHP y MySQL.
 
-Currently, two official plugins are available:
+## Funcionalidades principales
+- **Autenticación y roles:** Acceso y flujos diferenciados según el rol del usuario.
+- **Gestión de perfiles:** Edición de datos personales/profesionales y actualización de foto de perfil.
+- **Horarios médicos:** Registro y edición de disponibilidad horaria con validación de rangos/solapamientos desde el backend.
+- **Citas médicas:** Consulta, agendamiento y actualización de estado de consultas.
+- **Administración:** Listado y gestión de pacientes y usuarios.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Stack tecnológico
+- **UI y construcción:** React, Vite, JavaScript (ES6+)
+- **Estilos:** Estilos modulares / por componente
+- **Comunicación:** Fetch API con payloads JSON y `FormData` para carga de archivos
 
-## React Compiler
+## Requisitos previos
+- Node.js (v18 o superior recomendado)
+- npm o pnpm
+- Backend PHP + MySQL ejecutándose en local (con AMPPS)
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Instalación y ejecución en local

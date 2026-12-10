@@ -73,10 +73,13 @@ function InicioDeSesion() {
 
   return (
     <div className="fondoFormInicioSesion">
-      <form onSubmit={handleSubmit(onSubmit)} className="formInicioSesion">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="formInicioSesionAparte"
+      >
         <div className="divInternoForm">
           <div className="CabazeraDeForm">
-            <h2>Inicio de Sesión</h2>
+            <h2 className="tituloFormInicioSesion">Inicio de Sesión</h2>
 
             <p>
               Inicia sesión para disfritar de todos los beneficios de esta
@@ -85,6 +88,7 @@ function InicioDeSesion() {
           </div>
 
           <div className="cajaImputForm">
+            <label htmlFor="username">Nombre de usuario</label>
             <input
               {...register("username", {
                 required: "El usuario es obligatorio",
@@ -97,6 +101,7 @@ function InicioDeSesion() {
           </div>
 
           <div className="cajaImputForm">
+            <label htmlFor="password">Contraseña</label>
             <input
               type="password"
               {...register("password", {

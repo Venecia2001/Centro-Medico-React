@@ -429,32 +429,69 @@ input[type="date"] {
   background: linear-gradient(180deg, #296c79 0%, #127152 100%);
 }
 
-/* .formRegistro {
-  width: 400px;
-  min-height: 450px;
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  padding: 8px;
+.cuadrocompleto {
+  display: flex;
+  flex-direction: row;
+  width: 50%;
+  min-height: 650px;
+  border: 1px solid teal;
   border-radius: 15px;
+  box-shadow: 0px 0px 10px teal;
+  background-image: linear-gradient(45deg, #0090a78f, #00ff6470);
+  margin-bottom: 10px;
+}
+
+.RegistroUsuario {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 50%;
+  min-height: 600px;
+  background-color: transparent;
+  padding: 10px;
+  font-size: 1rem;
+  color: white;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.RegistroUsuario form {
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+  margin-top: 5px;
+  width: 80%;
+}
+
+.RegistroUsuario input {
+  margin-bottom: 15px;
+  border: none;
+  border-bottom: 1px solid rgb(255, 255, 255);
+  background: transparent;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 3px;
   color: white;
 }
 
-.formRegistro input {
-  width: 40%;
-  margin-bottom: 15px;
+.RegistroUsuario label {
+  color: white;
 }
 
-.formRegistro button {
-  width: 30%;
-  height: 35px;
-  background-color: rgb(0, 144, 55);
-  color: rgb(255, 255, 255);
-  border: none;
-  border-radius: 7px;
-} */
+.cuadroWithImg {
+  width: 50%;
+  padding: 10px;
+  min-height: 630px;
+  border-radius: 15px;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    url("imagenes/photoDoctoraFondo.jpg");
+  background-size: cover;
+  border-bottom-left-radius: 115px;
+  border-top-left-radius: 115px;
+  z-index: 20;
+}
 
 /* ------------------------------------------------------Form-------------------------------------------------------------------- */
 .fondoFormInicioSesion {
@@ -468,7 +505,7 @@ input[type="date"] {
   justify-content: center;
 }
 
-.formInicioSesion {
+/* .formInicioSesion {
   width: 400px;
   min-height: 450px;
   background: rgba(255, 255, 255, 0.15);
@@ -481,12 +518,20 @@ input[type="date"] {
   color: white;
   margin-top: 30px;
   margin-bottom: 30px;
-}
+} */
 
 .CabazeraDeForm {
-  margin-bottom: 30px;
+  margin-bottom: 15px;
   width: 95%;
   margin-left: 18px;
+}
+
+.CabazeraDeForm h2 {
+  font-size: 2rem;
+}
+
+.formInicioSesion {
+  width: 50%;
 }
 
 .divInternoForm {
@@ -496,6 +541,7 @@ input[type="date"] {
   align-items: center;
   margin: auto;
   padding: 8px;
+  /* background-color: rgba(255, 255, 255, 0.15); */
 }
 
 .cajaImputForm {
@@ -503,10 +549,10 @@ input[type="date"] {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
 }
 
-.cajaImputForm input {
+/* .cajaImputForm input {
   width: 95%;
   height: 35px;
   background-color: transparent;
@@ -516,7 +562,7 @@ input[type="date"] {
   margin: auto;
   border-radius: 9px;
   padding-left: 5px;
-}
+} */
 
 .cajaButtonForm {
   width: 90%;
@@ -524,25 +570,26 @@ input[type="date"] {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-  margin-top: 35px;
+  margin-bottom: 10px;
+  margin-top: 5px;
 }
 
 .cajaButtonForm button {
-  width: 95%;
+  width: 60%;
   height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #11bb93 0%, #0a735b 100%);
+  background-color: #0abd6a;
   border-radius: 9px;
   border: none;
   color: white;
   font-weight: 700;
+  font-size: 1rem;
 }
 
 .cajaButtonForm button:hover {
-  background: linear-gradient(135deg, #23d4ab 0%, #24c9a3 100%);
+  background-color: #00ae5d;
 }
 
 .cajaButtonForm a {
@@ -553,6 +600,125 @@ input[type="date"] {
 
 .cajaButtonForm a:hover {
   color: rgb(124, 220, 189);
+}
+
+@media screen and (max-width: 600px) {
+  .cuadrocompleto {
+    flex-direction: column; /* de columnas → filas */
+    gap: 15px;
+    width: 100%;
+  }
+
+  .cuadroWithImg {
+    display: none;
+  }
+
+  #RegistroUsuario {
+    width: 100%;
+    padding: 0px;
+  }
+
+  .logoEnlancePaginaInicio {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 46px;
+    width: 41px;
+    border-radius: 50%;
+    position: relative;
+    left: 2px;
+    background-image: linear-gradient(45deg, #1fbb098f, #00b7ff70);
+    z-index: 26;
+  }
+
+  .cuadroWithImg {
+    width: 100%;
+    height: 200px; /* ajusta la altura del cuadro imagen */
+    border-radius: 8px;
+  }
+
+  /* Inputs al 100% */
+  .RegistroUsuario input,
+  .RegistroUsuario select,
+  .RegistroUsuario button {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .campoCompuestoCI {
+    flex-direction: column; /* nacionalidad + cédula uno debajo del otro */
+    align-items: stretch;
+  }
+
+  .campoCompuestoCI select,
+  .campoCompuestoCI input {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .resultado {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .RegistroUsuario {
+    width: 100%;
+  }
+  .RegistroUsuario form {
+    width: 98%;
+  }
+}
+
+/* ----------------------------------------------------Form InicioSesion----------------------------------------------------------- */
+
+.formInicioSesionAparte {
+  background-image: linear-gradient(190deg, #0090a7, #66e397e8);
+  width: 30%;
+  min-height: 450px;
+  padding: 8px;
+  border-radius: 9px;
+}
+
+.tituloFormInicioSesion {
+  font-size: 2.3rem;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.CabazeraDeForm p {
+  font-size: 1.2rem;
+  color: #ffffff;
+  margin-top: 10px;
+  margin-bottom: 3px;
+}
+
+.cajaImputForm label {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 3px;
+}
+
+.cajaImputForm input {
+  margin-bottom: 10px;
+  border: none;
+  border-bottom: 1px solid rgb(255, 255, 255);
+  background: transparent;
+  height: 20px;
+  margin-top: 3px;
+  border-radius: 3px;
+  color: white;
+}
+
+.cajaImputForm input::placeholder {
+  color: rgba(
+    99,
+    99,
+    99,
+    0.7
+  ); /* Blanco semitransparente, o el color que prefieras */
+  opacity: 1; /* Necesario en Firefox para que no le baje la opacidad por defecto */
 }
 
 /* ----------------------------------------------------PruebasFetch----------------------------------------------------------- */
@@ -1668,6 +1834,10 @@ input[type="date"] {
   /* -----------------------------------------------seccion
     Especialidades
     ----------------------------------------------------- */
+
+  .formInicioSesionAparte {
+    width: 90%;
+  }
 
   .listEspecialidades {
     width: 90%;
